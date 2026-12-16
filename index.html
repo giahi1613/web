@@ -60,38 +60,41 @@
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
     .dark ::-webkit-scrollbar-thumb { background: #475569; }
     .hotspot-btn { transition: all 0.2s ease; cursor: pointer; }
-    .hotspot-btn:hover { filter: brightness(1.08); }
+    .hotspot-btn:hover { filter: brightness(0.96); }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
   <!-- HEADER -->
   <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
       <!-- Logo -->
-      <div class="flex items-center gap-2.5 min-w-0">
+      <div class="flex items-center gap-2 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
           S12
         </div>
         <div class="truncate">
           <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white truncate">Sinh Học 12 • KNTT</h1>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Ôn tập & Thi thử Cuối kì 1</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden lg:block">Ôn tập & Thi thử Cuối kì 1</p>
         </div>
       </div>
 
-      <!-- Main Tabs -->
-      <nav class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
-        <button id="tabBtnStudy" onclick="switchMainTab('study')" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm">
+      <!-- Main Tabs (3 Tabs) -->
+      <nav class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70 overflow-x-auto">
+        <button id="tabBtnStudy" onclick="switchMainTab('study')" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm">
           Kiến thức trọng tâm
         </button>
-        <button id="tabBtnExam" onclick="switchMainTab('exam')" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+        <button id="tabBtnDrill" onclick="switchMainTab('drill')" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          Luyện tủ chuyên sâu
+        </button>
+        <button id="tabBtnExam" onclick="switchMainTab('exam')" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
           Phòng thi thử
         </button>
       </nav>
 
       <!-- Actions -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button onclick="openMatrixModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors" title="Xem Ma trận đề thi">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="openMatrixModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors" title="Xem Ma trận đề thi">
           <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
           <span class="hidden md:inline">Ma trận đề</span>
         </button>
@@ -151,7 +154,34 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: PHÒNG THI THỬ ==================== -->
+    <!-- ==================== TAB 2: LUYỆN TỦ CHUYÊN SÂU (MỚI) ==================== -->
+    <section id="viewDrill" class="hidden">
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl p-5 sm:p-6 text-white mb-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 backdrop-blur-sm mb-1.5">Bám sát đề chốt cuối kì 1</span>
+            <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight">Luyện Tủ Chuyên Sâu Theo Đúng Mẫu Cô Giảng</h2>
+            <p class="text-xs sm:text-sm text-emerald-50 mt-1">Hình 7.1 (8 chi tiết + 6 câu trắc nghiệm) • Bài 8 Tách cặp lai • Bài 9 Cộng gộp • Bài 10 Tự luận NST X • Bài 11 Đúng/Sai HVG • Khung 3 câu Tự luận</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-navigation pills for Drill -->
+      <div class="flex flex-wrap gap-2 mb-6" id="drillSubNav">
+        <button onclick="switchDrillSection('b7')" id="drillNav_b7" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-emerald-600 text-white shadow-sm">Hình 7.1 (NST)</button>
+        <button onclick="switchDrillSection('b8')" id="drillNav_b8" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30">Bài 8 (Tách cặp)</button>
+        <button onclick="switchDrillSection('b9')" id="drillNav_b9" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30">Bài 9 (Cộng gộp)</button>
+        <button onclick="switchDrillSection('b10')" id="drillNav_b10" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30">Bài 10 (Tự luận NST X)</button>
+        <button onclick="switchDrillSection('b11')" id="drillNav_b11" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30">Bài 11 (Đ/S Hoán vị)</button>
+        <button onclick="switchDrillSection('essay')" id="drillNav_essay" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30">Khung 3 câu Tự luận</button>
+      </div>
+
+      <div id="drillContent" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm min-h-[60vh]">
+        <!-- Dynamic Drill Content -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PHÒNG THI THỬ ==================== -->
     <section id="viewExam" class="hidden">
       <!-- Exam Top Control Bar -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 mb-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -302,6 +332,8 @@
     let doneTopics = JSON.parse(localStorage.getItem(STORAGE_KEY_DONE) || '[]');
     let currentChapterFilter = 'all';
     let currentTopicId = 'b12';
+    let currentDrillSection = 'b7';
+    let nstQuizMode = {}; // keyed by prefix: true = hide labels (check mode), false = explore mode
 
     // Theme init
     if (localStorage.getItem('sinh12_theme') === 'dark' || (!localStorage.getItem('sinh12_theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -322,6 +354,21 @@
         t.classList.remove('flex');
       }, 2600);
     }
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép khung trình bày vào bộ nhớ tạm!');
+      } catch (e) {
+        showToast('Không thể sao chép tự động, vui lòng bôi đen để copy.');
+      }
+      document.body.removeChild(ta);
+    }
     function openMatrixModal() {
       const m = document.getElementById('matrixModal');
       m.classList.remove('hidden');
@@ -334,28 +381,695 @@
     }
 
     function switchMainTab(tab) {
-      const study = document.getElementById('viewStudy');
-      const exam = document.getElementById('viewExam');
-      const btnStudy = document.getElementById('tabBtnStudy');
-      const btnExam = document.getElementById('tabBtnExam');
-      if (tab === 'study') {
-        study.classList.remove('hidden');
-        exam.classList.add('hidden');
-        btnStudy.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm';
-        btnExam.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
-      } else {
-        study.classList.add('hidden');
-        exam.classList.remove('hidden');
-        btnExam.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm';
-        btnStudy.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
-        if (!examInitialized) {
-          initExam();
-        }
+      const views = { study: 'viewStudy', drill: 'viewDrill', exam: 'viewExam' };
+      const btns = { study: 'tabBtnStudy', drill: 'tabBtnDrill', exam: 'tabBtnExam' };
+      const activeCls = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm';
+      const idleCls = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+
+      Object.keys(views).forEach(k => {
+        document.getElementById(views[k]).classList.toggle('hidden', k !== tab);
+        document.getElementById(btns[k]).className = k === tab ? activeCls : idleCls;
+      });
+
+      if (tab === 'drill') {
+        switchDrillSection(currentDrillSection);
+      } else if (tab === 'exam' && !examInitialized) {
+        initExam();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ==================== STUDY DATA (11 CHUYÊN ĐỀ) ====================
+    // ==================== UPGRADED HÌNH 7.1 (8 CHI TIẾT + CHẾ ĐỘ ẨN NHÃN) ====================
+    const NST_INFO_8 = {
+      1: { t: '(1) Phân tử DNA xoắn kép (Đường kính 2 nm)', d: 'Cấu trúc cơ bản của vật chất di truyền là phân tử DNA mạch kép xoắn đều, có đường kính <b>2 nm</b>.' },
+      2: { t: '(2) Nucleosome & Đoạn DNA nối (Linker DNA)', d: 'Mỗi <b>nucleosome</b> gồm một lõi <b>8 phân tử protein histone</b> được một đoạn DNA dài khoảng <b>146 cặp nucleotide</b> quấn quanh. Các nucleosome liên kết với nhau qua các đoạn <b>DNA nối</b>.' },
+      3: { t: '(3) Vùng Nguyên nhiễm sắc (Sợi 10 nm – Kì trung gian)', d: 'Thuộc chuỗi nucleosome đường kính <b>10 nm</b> ở kì trung gian. Các nucleosome xếp <b>cách xa nhau</b>, thường chứa các <b>gene đang hoạt động</b> (phiên mã).' },
+      4: { t: '(4) Vùng Dị nhiễm sắc (Sợi 10 nm – Kì trung gian)', d: 'Thuộc chuỗi nucleosome đường kính <b>10 nm</b> ở kì trung gian. Các nucleosome nằm <b>sát nhau</b>, chứa các <b>gene bị bất hoạt</b> hoặc <b>không chứa gene</b> (như vùng tâm động, đầu mút).' },
+      5: { t: '(5) Vòng protein Condensin II (Đầu kì đầu)', d: 'Bước vào kì đầu, các protein dạng vòng <b>Condensin II</b> liên kết kẹp sợi nhiễm sắc 10 nm lại tạo thành các <b>vòng lớn</b>.' },
+      6: { t: '(6) Vòng protein Condensin I (Kì đầu)', d: 'Các protein dạng vòng <b>Condensin I</b> kết hợp cùng Condensin II tạo nên <b>bộ khung NST</b>; sợi 10 nm luồn qua tạo thành nhiều <b>vòng nhỏ nhô ra ngoài</b>.' },
+      7: { t: '(7) Khung NST & Mặt cắt ngang hình hoa thị', d: 'Toàn bộ cấu trúc <b>khung NST</b> tiếp tục co xoắn và nén chặt khiến các vòng sợi 10 nm xếp chồng sát bên nhau quanh lõi khung (nhìn mặt cắt ngang giống hình hoa thị), làm <b>giảm mạnh chiều dài và tăng chiều rộng</b> NST.' },
+      8: { t: '(8) Chromatid xoắn cực đại (700 nm – Kì giữa)', d: 'Vào <b>kì giữa</b>, NST co xoắn cực đại tạo nên mỗi <b>chromatid có đường kính 700 nm</b>. Hai chromatid chị em gắn nhau ở tâm động; đây là kì quan sát hình thái NST rõ nhất dưới kính hiển vi quang học.' }
+    };
+
+    function renderFig71Widget(prefix) {
+      const isQuiz = !!nstQuizMode[prefix];
+      return `
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Sơ đồ tương tác Hình 7.1 (SGK tr.37) – 8 chi tiết siêu hiển vi</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Bấm trực tiếp vào từng vị trí từ <b>(1) đến (8)</b> để xem giải thích chi tiết.</p>
+            </div>
+            <div class="flex bg-slate-200 dark:bg-slate-900 p-1 rounded-xl shrink-0">
+              <button onclick="setNstMode('${prefix}', false)" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all ${!isQuiz ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300'}">Khám phá (Hiện nhãn)</button>
+              <button onclick="setNstMode('${prefix}', true)" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all ${isQuiz ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-600 dark:text-slate-300'}">Kiểm tra (Ẩn nhãn)</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 p-3 flex justify-center overflow-x-auto">
+              <svg viewBox="0 0 430 560" class="w-full max-w-[420px] h-auto select-none">
+                <!-- Left Timeline Brackets -->
+                <text x="14" y="135" font-size="11" font-weight="800" fill="#059669" transform="rotate(-90 14 135)">KÌ TRUNG GIAN</text>
+                <line x1="26" y1="12" x2="26" y2="255" stroke="#10b981" stroke-width="2.5" stroke-dasharray="4 3"/>
+
+                <text x="14" y="340" font-size="11" font-weight="800" fill="#d97706" transform="rotate(-90 14 340)">KÌ ĐẦU</text>
+                <line x1="26" y1="268" x2="26" y2="410" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 3"/>
+
+                <text x="14" y="505" font-size="11" font-weight="800" fill="#7c3aed" transform="rotate(-90 14 505)">KÌ GIỮA</text>
+                <line x1="26" y1="422" x2="26" y2="548" stroke="#8b5cf6" stroke-width="2.5" stroke-dasharray="4 3"/>
+
+                <!-- (1) DNA 2nm -->
+                <g class="hotspot-btn" onclick="selectNstHotspot8('${prefix}', 1)">
+                  <rect x="40" y="12" width="378" height="48" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+                  <circle cx="58" cy="36" r="11" fill="#2563eb"/><text x="58" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
+                  <path d="M80 30 Q92 19 104 30 T128 30 T152 30" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+                  <path d="M80 42 Q92 53 104 42 T128 42 T152 42" fill="none" stroke="#60a5fa" stroke-width="2.5"/>
+                  <text x="168" y="33" font-size="12" font-weight="700" fill="#1e3a8a">${isQuiz ? 'Vị trí số (1) — Bấm xem' : 'Phân tử DNA xoắn kép'}</text>
+                  <text x="168" y="49" font-size="10.5" fill="#1d4ed8">${isQuiz ? 'Đường kính: ? nm' : 'Đường kính: 2 nm'}</text>
+                </g>
+
+                <!-- (2) Nucleosome & Linker DNA -->
+                <g class="hotspot-btn" onclick="selectNstHotspot8('${prefix}', 2)">
+                  <rect x="40" y="70" width="378" height="54" rx="10" fill="#f0fdf4" stroke="#10b981" stroke-width="2"/>
+                  <circle cx="58" cy="97" r="11" fill="#059669"/><text x="58" y="101" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
+                  <circle cx="96" cy="97" r="13" fill="#10b981" stroke="#047857" stroke-width="1.5"/>
+                  <path d="M83 93 Q96 86 109 93 M83 101 Q96 108 109 101" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+                  <line x1="109" y1="97" x2="127" y2="97" stroke="#2563eb" stroke-width="2.5"/>
+                  <circle cx="140" cy="97" r="13" fill="#10b981" stroke="#047857" stroke-width="1.5"/>
+                  <path d="M127 93 Q140 86 153 93 M127 101 Q140 108 153 101" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+                  <text x="168" y="93" font-size="12" font-weight="700" fill="#064e3b">${isQuiz ? 'Vị trí số (2) — Bấm xem' : 'Nucleosome & DNA nối'}</text>
+                  <text x="168" y="109" font-size="10.5" fill="#047857">${isQuiz ? '? protein histone + ? cặp nu' : '8 histone + ~146 cặp nu (sợi 10 nm)'}</text>
+                </g>
+
+                <!-- (3) Nguyên nhiễm sắc -->
+                <g class="hotspot-btn" onclick="selectNstHotspot8('${prefix}', 3)">
+                  <rect x="40" y="134" width="378" height="54" rx="10" fill="#ecfeff" stroke="#06b6d4" stroke-width="2"/>
+                  <circle cx="58" cy="161" r="11" fill="#0891b2"/><text x="58" y="165" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
+                  <path d="M80 161 L154 161" stroke="#0891b2" stroke-width="2" stroke-dasharray="2 2"/>
+                  <circle cx="88" cy="161" r="5" fill="#06b6d4"/>
+                  <circle cx="116" cy="161" r="5" fill="#06b6d4"/>
+                  <circle cx="144" cy="161" r="5" fill="#06b6d4"/>
+                  <text x="168" y="157" font-size="12" font-weight="700" fill="#164e63">${isQuiz ? 'Vị trí số (3) — Bấm xem' : 'Vùng Nguyên nhiễm sắc (10 nm)'}</text>
+                  <text x="168" y="173" font-size="10.5" fill="#0e7490">${isQuiz ? 'Nucleosome cách xa nhau' : 'Nucleosome xa nhau • Gene hoạt động'}</text>
+                </g>
+
+                <!-- (4) Dị nhiễm sắc -->
+                <g class="hotspot-btn" onclick="selectNstHotspot8('${prefix}', 4)">
+                  <rect x="40" y="198" width="378" height="54" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+                  <circle cx="58" cy="225" r="11" fill="#0369a1"/><text x="58" y="229" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">4</text>
+                  <circle cx="88" cy="220" r="5" fill="#0369a1"/><circle cx="97" cy="220" r="5" fill="#0369a1"/><circle cx="106" cy="220" r="5" fill="#0369a1"/><circle cx="115" cy="220" r="5" fill="#0369a1"/>
+                  <circle cx="92" cy="230" r="5" fill="#0284c7"/><circle cx="101" cy="230" r="5" fill="#0284c7"/><circle cx="110" cy="230" r="5" fill="#0284c7"/><circle cx="119" cy="230" r="5" fill="#0284c7"/>
+                  <text x="168" y="221" font-size="12" font-weight="700" fill="#0c4a6e">${isQuiz ? 'Vị trí số (4) — Bấm xem' : 'Vùng Dị nhiễm sắc (10 nm)'}</text>
+                  <text x="168" y="237" font-size="10.5" fill="#0369a1">${isQuiz ? 'Nucleosome nằm sát nhau' : 'Nằm sát nhau • Gene bất hoạt / không gene'}</text>
+                </g>
+
+                <!-- (5) Condensin II -->
+                <g class="hotspot-btn" onclick="selectNstHotspot8('${prefix}', 5)">
+                  <rect x="40" y="270" width="378" height="62" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+                  <circle cx="58" cy="301" r="11" fill="#ca8a04"/><text x="58" y="305" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">5</text>
+                  <path d="M112 316 C88 274, 144 274, 120 316" fill="none" stroke="#0891b2" stroke-width="2.5"/>
+                  <ellipse cx="116" cy="316" rx="10" ry="5" fill="none" stroke="#16a34a" stroke-width="3"/>
+                  <text x="168" y="297" font-size="12" font-weight="700" fill="#713f12">${isQuiz ? 'Vị trí số (5) — Bấm xem' : 'Vòng protein Condensin II'}</text>
+                  <text x="168" y="314" font-size="10.5" fill="#854d0e">${isQuiz ? 'Kẹp sợi 10 nm tạo vòng lớn' : 'Kẹp sợi 10 nm tạo các vòng lớn (Kì đầu)'}</text>
+                </g>
+
+                <!-- (6) Condensin I -->
+                <g class="hotspot-btn" onclick="selectNstHotspot8('${prefix}', 6)">
+                  <rect x="40" y="342" width="378" height="64" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+                  <circle cx="58" cy="374" r="11" fill="#d97706"/><text x="58" y="378" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">6</text>
+                  <path d="M98 388 C86 352, 106 352, 108 388 M112 388 C108 352, 124 352, 122 388 M126 388 C126 352, 146 352, 134 388" fill="none" stroke="#0891b2" stroke-width="2"/>
+                  <circle cx="106" cy="388" r="4" fill="#ef4444"/><circle cx="118" cy="388" r="4" fill="#ef4444"/><circle cx="130" cy="388" r="4" fill="#ef4444"/>
+                  <ellipse cx="118" cy="393" rx="14" ry="4" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+                  <text x="168" y="370" font-size="12" font-weight="700" fill="#78350f">${isQuiz ? 'Vị trí số (6) — Bấm xem' : 'Vòng protein Condensin I'}</text>
+                  <text x="168" y="387" font-size="10.5" fill="#92400e">${isQuiz ? 'Tạo nhiều vòng nhỏ nhô ra ngoài' : 'Cùng Condensin II tạo khung & vòng nhỏ'}</text>
+                </g>
+
+                <!-- (7) Khung NST & Hoa thị -->
+                <g class="hotspot-btn" onclick="selectNstHotspot8('${prefix}', 7)">
+                  <rect x="40" y="422" width="378" height="58" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+                  <circle cx="58" cy="451" r="11" fill="#7c3aed"/><text x="58" y="455" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">7</text>
+                  <circle cx="116" cy="451" r="18" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="3 2"/>
+                  <circle cx="116" cy="451" r="7" fill="#ef4444" stroke="#16a34a" stroke-width="2"/>
+                  <text x="168" y="447" font-size="12" font-weight="700" fill="#4c1d95">${isQuiz ? 'Vị trí số (7) — Bấm xem' : 'Khung NST (Mặt cắt hoa thị)'}</text>
+                  <text x="168" y="463" font-size="10.5" fill="#5b21b6">${isQuiz ? 'Các vòng 10 nm xếp chồng sát nhau' : 'Co xoắn nén chặt → ngắn lại, rộng ra'}</text>
+                </g>
+
+                <!-- (8) Chromatid 700 nm -->
+                <g class="hotspot-btn" onclick="selectNstHotspot8('${prefix}', 8)">
+                  <rect x="40" y="488" width="378" height="62" rx="10" fill="#faf5ff" stroke="#9333ea" stroke-width="2.5"/>
+                  <circle cx="58" cy="519" r="11" fill="#9333ea"/><text x="58" y="523" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">8</text>
+                  <path d="M104 497 C98 511, 108 516, 113 519 C108 522, 98 528, 104 541" fill="none" stroke="#7e22ce" stroke-width="9" stroke-linecap="round"/>
+                  <path d="M128 497 C134 511, 124 516, 119 519 C124 522, 134 528, 128 541" fill="none" stroke="#7e22ce" stroke-width="9" stroke-linecap="round"/>
+                  <circle cx="116" cy="519" r="4.5" fill="#f59e0b"/>
+                  <text x="168" y="515" font-size="12.5" font-weight="800" fill="#581c87">${isQuiz ? 'Vị trí số (8) — Bấm xem' : 'Chromatid xoắn cực đại (Kì giữa)'}</text>
+                  <text x="168" y="532" font-size="10.5" fill="#6b21a8">${isQuiz ? 'Đường kính: ? nm' : 'Đường kính: 700 nm • Quan sát rõ nhất'}</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Info Box -->
+            <div class="lg:col-span-5 space-y-3">
+              <div id="${prefix}_nstInfoBox" class="p-4 sm:p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+                <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1">Chi tiết Hình 7.1</div>
+                <h4 id="${prefix}_nstInfoTitle" class="text-base font-bold text-slate-900 dark:text-white mb-2">${NST_INFO_8[2].t}</h4>
+                <p id="${prefix}_nstInfoDesc" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${NST_INFO_8[2].d}</p>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5">
+                ${[1,2,3,4,5,6,7,8].map(n => `<button onclick="selectNstHotspot8('${prefix}', ${n})" class="py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-600 transition-colors">Số (${n})</button>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setNstMode(prefix, isQuiz) {
+      nstQuizMode[prefix] = isQuiz;
+      if (prefix === 'study') renderTopic('b7');
+      else switchDrillSection('b7');
+    }
+
+    function selectNstHotspot8(prefix, num) {
+      const info = NST_INFO_8[num];
+      if (!info) return;
+      const t = document.getElementById(`${prefix}_nstInfoTitle`);
+      const d = document.getElementById(`${prefix}_nstInfoDesc`);
+      if (t) t.textContent = info.t;
+      if (d) d.innerHTML = info.d;
+    }
+
+    // ==================== GENERIC INLINE MCQ DRILL ENGINE ====================
+    const DRILL_MCQS = {
+      b7: [
+        { id: 'd7_1', q: 'Quan sát Hình 7.1, vị trí số <b>(1)</b>, <b>(3)</b> và <b>(8)</b> có đường kính lần lượt là:', opts: ['2 nm; 10 nm; 700 nm.', '2 nm; 30 nm; 300 nm.', '10 nm; 300 nm; 700 nm.', '2 nm; 10 nm; 1400 nm.'], ans: 0, exp: 'DNA xoắn kép (1) = 2 nm; sợi nhiễm sắc (3) = 10 nm; mỗi chromatid ở kì giữa (8) = 700 nm.' },
+        { id: 'd7_2', q: 'Cấu trúc số <b>(2) – Nucleosome</b> trên Hình 7.1 được cấu tạo từ:', opts: ['8 phân tử protein histone và một đoạn DNA dài khoảng 146 cặp nucleotide quấn quanh.', '4 phân tử protein condensin và một đoạn DNA dài 300 cặp nucleotide.', '6 phân tử protein histone và một đoạn mRNA dài 146 nucleotide.', '8 phân tử protein phi histone và toàn bộ một phân tử DNA.'], ans: 0, exp: 'Mỗi nucleosome gồm lõi 8 phân tử protein histone được 1 đoạn DNA dài khoảng 146 cặp nucleotide quấn quanh.' },
+        { id: 'd7_3', q: 'Trên sợi nhiễm sắc 10 nm ở kì trung gian, điểm khác biệt giữa vùng <b>(3) Nguyên nhiễm sắc</b> và vùng <b>(4) Dị nhiễm sắc</b> là:', opts: ['Vùng (3) có các nucleosome cách xa nhau và chứa các gene đang hoạt động; vùng (4) có các nucleosome sát nhau và chứa gene bất hoạt hoặc không chứa gene.', 'Vùng (3) nằm ở tâm động và đầu mút; vùng (4) chứa toàn bộ các gene đang phiên mã.', 'Vùng (3) chỉ xuất hiện ở kì giữa; vùng (4) chỉ xuất hiện ở kì đầu.', 'Vùng (3) có đường kính 700 nm; vùng (4) có đường kính 2 nm.'], ans: 0, exp: 'Nguyên nhiễm sắc (3): nucleosome cách xa nhau, chứa gene hoạt động. Dị nhiễm sắc (4): nucleosome sát nhau, chứa gene bất hoạt hoặc không chứa gene (tâm động, đầu mút).' },
+        { id: 'd7_4', q: 'Trong kì đầu của quá trình phân bào, hai loại protein dạng vòng nào ở vị trí <b>(5)</b> và <b>(6)</b> liên kết tạo nên bộ khung NST?', opts: ['Condensin II và Condensin I.', 'Histone H1 và Histone H2A.', 'DNA polymerase và RNA polymerase.', 'Restrictase và Ligase.'], ans: 0, exp: 'Ở kì đầu, sợi 10 nm co xoắn nhờ các vòng protein Condensin II (5) và Condensin I (6) tạo bộ khung NST.' },
+        { id: 'd7_5', q: 'Ở cấu trúc số <b>(7) – Khung NST</b>, việc các vòng sợi 10 nm xếp chồng sát nhau quanh lõi khung có tác dụng:', opts: ['Làm giảm mạnh chiều dài và tăng dần chiều rộng của NST.', 'Làm dãn xoắn hoàn toàn DNA để phiên mã.', 'Tách đôi hai chromatid chị em về hai cực tế bào.', 'Phá vỡ các liên kết hydrogen giữa 2 mạch DNA.'], ans: 0, exp: 'Khung NST co xoắn và nén chặt các vòng sợi 10 nm giúp chiều dài NST giảm mạnh và tăng chiều rộng.' },
+        { id: 'd7_6', q: 'Hình thái và cấu trúc đặc trưng của NST ở vị trí số <b>(8)</b> được quan sát rõ nhất dưới kính hiển vi quang học vào kì nào?', opts: ['Kì giữa.', 'Kì trung gian.', 'Kì đầu.', 'Kì cuối.'], ans: 0, exp: 'Vào kì giữa, NST co xoắn cực đại (chromatid đường kính 700 nm) nên quan sát rõ nhất dưới kính hiển vi quang học.' }
+      ],
+      b8: [
+        { id: 'd8_1', q: 'Theo đúng mẫu cô giảng: Cho phép lai <b>AaBb × aaBb</b> (các gene phân li độc lập). Tỉ lệ kiểu gene <b>aabb</b> ở đời con là:', opts: ['1/8.', '1/4.', '1/16.', '3/8.'], ans: 0, exp: 'Tách cặp: (Aa × aa) → 1/2 aa; (Bb × Bb) → 1/4 bb. Nhân lại: aabb = 1/2 × 1/4 = 1/8.' },
+        { id: 'd8_2', q: 'Cũng trong phép lai <b>AaBb × aaBb</b> (phân li độc lập), tỉ lệ kiểu gene <b>AaBb</b> ở đời con là:', opts: ['1/4.', '1/8.', '1/2.', '1/16.'], ans: 0, exp: 'Tách cặp: (Aa × aa) → 1/2 Aa; (Bb × Bb) → 2/4 Bb (1/2). Nhân lại: AaBb = 1/2 × 1/2 = 1/4.' },
+        { id: 'd8_3', q: 'Cơ thể có kiểu gene <b>AaBb</b> (phân li độc lập) giảm phân bình thường tạo ra số loại và tỉ lệ giao tử là:', opts: ['4 loại (AB, Ab, aB, ab), mỗi loại 1/4.', '2 loại (AB, ab), mỗi loại 1/2.', '4 loại với tỉ lệ 9:3:3:1.', '1 loại duy nhất chiếm 100%.'], ans: 0, exp: 'Có n = 2 cặp dị hợp → 2² = 4 loại giao tử ngang nhau: AB = Ab = aB = ab = 1/4.' },
+        { id: 'd8_4', q: 'Cơ thể có kiểu gene <b>AA</b> giảm phân bình thường tạo ra mấy loại giao tử và tỉ lệ bao nhiêu?', opts: ['1 loại giao tử A chiếm 100%.', '2 loại giao tử A chiếm 50%.', '4 loại giao tử chiếm 25%.', 'Không tạo giao tử.'], ans: 0, exp: 'Kiểu gene đồng hợp AA có n = 0 cặp dị hợp → 2⁰ = 1 loại giao tử duy nhất là A (100%).' },
+        { id: 'd8_5', q: 'Cơ thể có kiểu gene <b>AaBB</b> và cơ thể <b>AaBbDd</b> (các gene phân li độc lập) lần lượt tạo ra tối đa bao nhiêu loại giao tử?', opts: ['2 loại (1/2 mỗi loại) và 8 loại (1/8 mỗi loại).', '4 loại (1/4 mỗi loại) và 6 loại (1/6 mỗi loại).', '1 loại và 4 loại.', '2 loại và 4 loại.'], ans: 0, exp: 'AaBB có 1 cặp dị hợp → 2¹ = 2 loại (AB = aB = 1/2). AaBbDd có 3 cặp dị hợp → 2³ = 8 loại (mỗi loại 1/8).' },
+        { id: 'd8_6', q: 'Cơ sở tế bào học của <b>quy luật phân li</b> là:', opts: ['Sự phân li đồng đều của cặp allele trên cặp NST tương đồng trong giảm phân và tổ hợp ngẫu nhiên trong thụ tinh.', 'Các gene nằm trên cùng một NST luôn di truyền cùng nhau.', 'Sự trao đổi chéo giữa các chromatid không chị em ở kì đầu giảm phân I.', 'Sự nhân đôi không đồng đều của DNA ti thể.'], ans: 0, exp: 'Quy luật phân li do sự phân li của cặp NST tương đồng mang cặp allele về các giao tử trong giảm phân và tổ hợp ngẫu nhiên khi thụ tinh.' }
+      ],
+      b9: [
+        { id: 'd9_1', q: 'Chiều cao cây do 2 cặp gene (A, a; B, b) tương tác cộng gộp quy định. Cây thấp nhất <b>aabb = 80 cm</b>, cứ mỗi allele trội làm cây cao thêm <b>5 cm</b>. Chiều cao cây cao nhất (<b>AABB</b>) là:', opts: ['100 cm.', '95 cm.', '90 cm.', '105 cm.'], ans: 0, exp: 'AABB có 4 allele trội → 80 + 4 × 5 = 100 cm.' },
+        { id: 'd9_2', q: 'Với dữ kiện bài trên (aabb = 80 cm, mỗi trội +5 cm), cây có kiểu gene <b>AABb</b> và cây <b>AaBb</b> có chiều cao lần lượt là:', opts: ['95 cm và 90 cm.', '90 cm và 85 cm.', '100 cm và 90 cm.', '95 cm và 85 cm.'], ans: 0, exp: 'AABb có 3 allele trội → 80 + 3×5 = 95 cm. AaBb có 2 allele trội → 80 + 2×5 = 90 cm.' },
+        { id: 'd9_3', q: '⚠️ <b>Câu chống bẫy:</b> Với quy ước aabb = 80 cm, mỗi trội +5 cm, có <b>bao nhiêu kiểu gene</b> quy định cây có chiều cao trung bình <b>90 cm</b>?', opts: ['3 kiểu gene (AaBb, AAbb, aaBB).', '1 kiểu gene duy nhất (AaBb).', '2 kiểu gene (AAbb, aaBB).', '4 kiểu gene.'], ans: 0, exp: '90 cm ứng với (90 − 80)/5 = 2 allele trội. Có 3 kiểu gene chứa đúng 2 allele trội là AaBb, AAbb và aaBB (đừng quên AAbb và aaBB!).' },
+        { id: 'd9_4', q: 'Cho phép lai <b>AaBb × AaBb</b> (tương tác cộng gộp như trên). Tỉ lệ cây có chiều cao <b>90 cm</b> ở đời con là:', opts: ['6/16 (3/8).', '4/16 (1/4).', '1/16.', '9/16.'], ans: 0, exp: 'Số tổ hợp có 2 allele trội trong 16 tổ hợp = C(4,2) = 6 (gồm 4 AaBb + 1 AAbb + 1 aaBB) → 6/16 = 3/8.' },
+        { id: 'd9_5', q: 'Cũng trong phép lai <b>AaBb × AaBb</b> trên, tỉ lệ cây <b>cao nhất (100 cm)</b> ở đời con là:', opts: ['1/16.', '1/8.', '1/4.', '4/16.'], ans: 0, exp: 'Cây cao nhất 100 cm chỉ có 1 kiểu gene AABB = 1/4 AA × 1/4 BB = 1/16.' },
+        { id: 'd9_6', q: '<b>Đổi số liệu:</b> Một loài cây có chiều cao do 2 cặp gene cộng gộp quy định, cây thấp nhất <b>aabb = 100 cm</b>, mỗi allele trội làm tăng <b>3 cm</b>. Cây cao nhất và cây <b>AaBB</b> có chiều cao lần lượt là:', opts: ['112 cm và 109 cm.', '115 cm và 109 cm.', '112 cm và 106 cm.', '109 cm và 106 cm.'], ans: 0, exp: 'Cao nhất AABB (4 trội) = 100 + 4×3 = 112 cm. Cây AaBB (3 trội) = 100 + 3×3 = 109 cm.' }
+      ]
+    };
+
+    let drillMcqUser = {}; // key: prefix + '_' + qid -> chosen index
+
+    function renderDrillMcqBlock(prefix, setKey, title) {
+      const list = DRILL_MCQS[setKey];
+      return `
+        <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="text-base font-extrabold text-emerald-700 dark:text-emerald-400">${title}</h3>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Chấm điểm & hiện giải thích ngay khi chọn</span>
+          </div>
+          <div class="space-y-3">
+            ${list.map((q, idx) => {
+              const key = `${prefix}_${q.id}`;
+              const chosen = drillMcqUser[key];
+              const answered = chosen !== undefined;
+              return `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                  <div class="text-xs sm:text-sm font-semibold mb-2.5 leading-relaxed">
+                    <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold mr-1">Câu ${idx + 1}</span>
+                    ${q.q}
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${q.opts.map((opt, oi) => {
+                      const letter = ['A','B','C','D'][oi];
+                      let cls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-emerald-400';
+                      if (answered) {
+                        if (oi === q.ans) cls = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-semibold';
+                        else if (oi === chosen) cls = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-200';
+                      }
+                      return `<button onclick="answerDrillMcq('${prefix}','${setKey}','${q.id}',${oi})" class="text-left p-2.5 rounded-xl border text-xs transition-all flex items-start gap-2 ${cls}">
+                        <span class="font-bold shrink-0">${letter}.</span><span>${opt}</span>
+                      </button>`;
+                    }).join('')}
+                  </div>
+                  ${answered ? `<div class="mt-2.5 p-2.5 rounded-xl text-xs ${chosen === q.ans ? 'bg-emerald-100/70 dark:bg-emerald-900/30 text-emerald-900 dark:text-emerald-200' : 'bg-rose-100/70 dark:bg-rose-900/30 text-rose-900 dark:text-rose-200'}">
+                    <b>${chosen === q.ans ? '✓ Chính xác!' : '✗ Chưa đúng.'}</b> ${q.exp}
+                  </div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function answerDrillMcq(prefix, setKey, qid, oi) {
+      drillMcqUser[`${prefix}_${qid}`] = oi;
+      if (prefix === 'study') renderTopic(currentTopicId);
+      else switchDrillSection(currentDrillSection);
+    }
+
+    // ==================== BÀI 8: CÔNG CỤ TÁCH CẶP LAI MENDEL TỰ ĐỘNG ====================
+    const MENDEL_P_OPTS = ['AABB', 'AABb', 'AAbb', 'AaBB', 'AaBb', 'Aabb', 'aaBB', 'aaBb', 'aabb'];
+    function getMonoRatio(p1, p2, target) {
+      const g1 = [p1[0], p1[1]];
+      const g2 = [p2[0], p2[1]];
+      let match = 0;
+      for (const a of g1) {
+        for (const b of g2) {
+          const comb = [a, b].sort().join(''); // 'AA', 'Aa', 'aa' (uppercase < lowercase in ASCII)
+          if (comb === target) match++;
+        }
+      }
+      return match; // out of 4
+    }
+    function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+
+    function renderMendelSplitTool(prefix) {
+      return `
+        <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm sm:text-base font-bold text-emerald-800 dark:text-emerald-300">Công cụ Tách cặp lai Mendel tự động</h3>
+            <div class="flex gap-1.5">
+              <button onclick="setMendelPreset('${prefix}','AaBb','aaBb','aabb')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-emerald-300 dark:border-emerald-700 hover:bg-emerald-100">Mẫu 1: aabb</button>
+              <button onclick="setMendelPreset('${prefix}','AaBb','aaBb','AaBb')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-emerald-300 dark:border-emerald-700 hover:bg-emerald-100">Mẫu 2: AaBb</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Kiểu gene Bố (P1)</label>
+              <select id="${prefix}_mP1" onchange="updateMendelTool('${prefix}')" class="w-full px-3 py-2 rounded-xl text-sm font-mono font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                ${MENDEL_P_OPTS.map(o => `<option value="${o}" ${o==='AaBb'?'selected':''}>${o}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Kiểu gene Mẹ (P2)</label>
+              <select id="${prefix}_mP2" onchange="updateMendelTool('${prefix}')" class="w-full px-3 py-2 rounded-xl text-sm font-mono font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                ${MENDEL_P_OPTS.map(o => `<option value="${o}" ${o==='aaBb'?'selected':''}>${o}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Kiểu gene con cần tìm</label>
+              <select id="${prefix}_mTarget" onchange="updateMendelTool('${prefix}')" class="w-full px-3 py-2 rounded-xl text-sm font-mono font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+                ${MENDEL_P_OPTS.map(o => `<option value="${o}" ${o==='aabb'?'selected':''}>${o}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div id="${prefix}_mResult" class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-xs sm:text-sm space-y-1">
+            <!-- Filled by updateMendelTool -->
+          </div>
+        </div>
+      `;
+    }
+
+    function setMendelPreset(prefix, p1, p2, target) {
+      document.getElementById(`${prefix}_mP1`).value = p1;
+      document.getElementById(`${prefix}_mP2`).value = p2;
+      document.getElementById(`${prefix}_mTarget`).value = target;
+      updateMendelTool(prefix);
+    }
+
+    function updateMendelTool(prefix) {
+      const p1El = document.getElementById(`${prefix}_mP1`);
+      if (!p1El) return;
+      const p1 = p1El.value;
+      const p2 = document.getElementById(`${prefix}_mP2`).value;
+      const target = document.getElementById(`${prefix}_mTarget`).value;
+      const a1 = p1.slice(0,2), b1 = p1.slice(2,4);
+      const a2 = p2.slice(0,2), b2 = p2.slice(2,4);
+      const tA = target.slice(0,2), tB = target.slice(2,4);
+
+      const numA = getMonoRatio(a1, a2, tA);
+      const numB = getMonoRatio(b1, b2, tB);
+      const prodNum = numA * numB;
+      const prodDen = 16;
+      const g = gcd(prodNum, prodDen);
+      const simp = prodNum === 0 ? '0 (0%)' : `${prodNum/g}/${prodDen/g} (${((prodNum/prodDen)*100).toFixed(2).replace(/\.00$/,'')}%)`;
+
+      const fA = numA === 0 ? '0' : `${numA/gcd(numA,4)}/${4/gcd(numA,4)}`;
+      const fB = numB === 0 ? '0' : `${numB/gcd(numB,4)}/${4/gcd(numB,4)}`;
+
+      document.getElementById(`${prefix}_mResult`).innerHTML = `
+        <div>• <b>Tách cặp 1 (${a1} × ${a2}):</b> Tỉ lệ <b>${tA}</b> = <span class="font-mono font-bold text-blue-600 dark:text-blue-400">${fA}</span></div>
+        <div>• <b>Tách cặp 2 (${b1} × ${b2}):</b> Tỉ lệ <b>${tB}</b> = <span class="font-mono font-bold text-blue-600 dark:text-blue-400">${fB}</span></div>
+        <div class="pt-1 border-t border-slate-100 dark:border-slate-800">⇒ <b>Tỉ lệ ${target}</b> = ${fA} × ${fB} = <span class="font-mono text-base font-extrabold text-emerald-600 dark:text-emerald-400">${simp}</span></div>
+      `;
+    }
+
+    // ==================== BÀI 10: 3 TÌNH HUỐNG TỰ LUẬN LIÊN KẾT NST X ====================
+    const X_CASES = [
+      {
+        id: 'x1', title: 'Dạng 1: Mẹ bình thường không mang gene bệnh × Bố bị bệnh mù màu',
+        desc: 'Quy ước: X<sup>A</sup> bình thường, X<sup>a</sup> bị bệnh mù màu. Xác định kiểu gene bố mẹ và tỉ lệ đời con.',
+        qP: { label: 'Kiểu gene P:', opts: ['X^A X^A × X^a Y', 'X^A X^a × X^a Y', 'X^a X^a × X^A Y'], ans: 0 },
+        qG: { label: 'Giao tử G_P:', opts: ['(1 X^A) × (1/2 X^a, 1/2 Y)', '(1/2 X^A, 1/2 X^a) × (1/2 X^a, 1/2 Y)', '(1 X^a) × (1/2 X^A, 1/2 Y)'], ans: 0 },
+        qProb: { label: 'Tỉ lệ con bị bệnh ở F1:', opts: ['0% (100% con bình thường)', '25% (1/4)', '50% (1/2)'], ans: 0 },
+        sol: '<b>Lời giải chuẩn:</b><br>P: X<sup>A</sup>X<sup>A</sup> × X<sup>a</sup>Y<br>G<sub>P</sub>: X<sup>A</sup> &nbsp;&nbsp;&nbsp; × &nbsp;&nbsp;&nbsp; 1/2 X<sup>a</sup>, 1/2 Y<br>F<sub>1</sub>: 1/2 X<sup>A</sup>X<sup>a</sup> (con gái bình thường mang gene bệnh) : 1/2 X<sup>A</sup>Y (con trai bình thường).<br>⇒ <b>100% con sinh ra đều bình thường</b> (0% bị bệnh).'
+      },
+      {
+        id: 'x2', title: 'Dạng 2: Mẹ bình thường mang gene bệnh × Bố bị bệnh máu khó đông',
+        desc: 'Người phụ nữ bình thường mang gene bệnh (dị hợp) kết hôn với người đàn ông bị máu khó đông.',
+        qP: { label: 'Kiểu gene P:', opts: ['X^A X^a × X^a Y', 'X^A X^A × X^a Y', 'X^A X^a × X^A Y'], ans: 0 },
+        qG: { label: 'Giao tử G_P:', opts: ['(1/2 X^A, 1/2 X^a) × (1/2 X^a, 1/2 Y)', '(1 X^A) × (1/2 X^a, 1/2 Y)', '(1/2 X^A, 1/2 X^a) × (1 X^a)'], ans: 0 },
+        qProb: { label: 'Xác suất con gái bị bệnh & con trai bị bệnh (trên tổng số con):', opts: ['Gái bệnh 25% (1/4) và Trai bệnh 25% (1/4)', 'Gái bệnh 0% và Trai bệnh 50%', 'Gái bệnh 50% và Trai bệnh 50%'], ans: 0 },
+        sol: '<b>Lời giải chuẩn:</b><br>P: X<sup>A</sup>X<sup>a</sup> × X<sup>a</sup>Y<br>G<sub>P</sub>: (1/2 X<sup>A</sup>, 1/2 X<sup>a</sup>) × (1/2 X<sup>a</sup>, 1/2 Y)<br>F<sub>1</sub>: 1/4 X<sup>A</sup>X<sup>a</sup> (gái BT) : <b>1/4 X<sup>a</sup>X<sup>a</sup> (gái bệnh)</b> : 1/4 X<sup>A</sup>Y (trai BT) : <b>1/4 X<sup>a</sup>Y (trai bệnh)</b>.<br>⇒ Xác suất sinh con gái bị bệnh = <b>1/4 (25%)</b>; con trai bị bệnh = <b>1/4 (25%)</b>.'
+      },
+      {
+        id: 'x3', title: 'Dạng 3 (Suy luận ngược): Bố mẹ bình thường nhưng sinh con trai bị mù màu',
+        desc: 'Bố và mẹ đều nhìn màu bình thường nhưng sinh ra đứa con trai đầu lòng bị bệnh mù màu.',
+        qP: { label: 'Suy luận kiểu gene P:', opts: ['Mẹ X^A X^a × Bố X^A Y', 'Mẹ X^A X^A × Bố X^A Y', 'Mẹ X^a X^a × Bố X^A Y'], ans: 0 },
+        qG: { label: 'Xác suất sinh con trai bị bệnh (trên tổng số con):', opts: ['1/4 (25%)', '1/2 (50%)', '1/8 (12,5%)'], ans: 0 },
+        qProb: { label: 'Nếu biết chắc là con trai, xác suất đứa bé bị bệnh là:', opts: ['1/2 (50%)', '1/4 (25%)', '100%'], ans: 0 },
+        sol: '<b>Lời giải chuẩn:</b><br>• Con trai bị bệnh (X<sup>a</sup>Y) nhận Y từ bố và nhận <b>X<sup>a</sup> từ mẹ</b>. Do bố mẹ đều bình thường nên kiểu gene là: <b>Mẹ X<sup>A</sup>X<sup>a</sup> × Bố X<sup>A</sup>Y</b>.<br>• Sơ đồ lai: F<sub>1</sub>: 1/4 X<sup>A</sup>X<sup>A</sup> (gái BT) : 1/4 X<sup>A</sup>X<sup>a</sup> (gái BT) : 1/4 X<sup>A</sup>Y (trai BT) : <b>1/4 X<sup>a</sup>Y (trai bệnh)</b>.<br>• ⚠️ <b>Phân biệt 2 câu hỏi dễ nhầm:</b><br>&nbsp;&nbsp;- Xác suất sinh con trai bị bệnh <i>trên tổng số con</i> = <b>1/4 (25%)</b>.<br>&nbsp;&nbsp;- Xác suất bị bệnh <i>nếu biết chắc là con trai</i> (chỉ xét trong 2 tổ hợp con trai X<sup>A</sup>Y, X<sup>a</sup>Y) = <b>1/2 (50%)</b>.'
+      }
+    ];
+
+    function renderXLinkedPractice(prefix) {
+      return `
+        <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 space-y-4">
+          <h3 class="text-base font-extrabold text-emerald-700 dark:text-emerald-400">Luyện tập 3 dạng Tự luận Bệnh trên NST X (Đúng mẫu cô giảng)</h3>
+          ${X_CASES.map(c => `
+            <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div>
+                <div class="text-sm font-bold text-slate-900 dark:text-white">${c.title}</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">${c.desc}</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <div>
+                  <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">${c.qP.label}</label>
+                  <select id="${prefix}_${c.id}_p" class="w-full p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600">
+                    <option value="-1">-- Chọn đáp án --</option>
+                    ${c.qP.opts.map((o,i) => `<option value="${i}">${o}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">${c.qG.label}</label>
+                  <select id="${prefix}_${c.id}_g" class="w-full p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600">
+                    <option value="-1">-- Chọn đáp án --</option>
+                    ${c.qG.opts.map((o,i) => `<option value="${i}">${o}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">${c.qProb.label}</label>
+                  <select id="${prefix}_${c.id}_pr" class="w-full p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600">
+                    <option value="-1">-- Chọn đáp án --</option>
+                    ${c.qProb.opts.map((o,i) => `<option value="${i}">${o}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <button onclick="checkXCase('${prefix}','${c.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">Kiểm tra & Xem lời giải chuẩn</button>
+              <div id="${prefix}_${c.id}_res" class="hidden p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-xs leading-relaxed"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function checkXCase(prefix, cid) {
+      const c = X_CASES.find(x => x.id === cid);
+      const vp = parseInt(document.getElementById(`${prefix}_${cid}_p`).value, 10);
+      const vg = parseInt(document.getElementById(`${prefix}_${cid}_g`).value, 10);
+      const vpr = parseInt(document.getElementById(`${prefix}_${cid}_pr`).value, 10);
+      let ok = 0;
+      if (vp === c.qP.ans) ok++;
+      if (vg === c.qG.ans) ok++;
+      if (vpr === c.qProb.ans) ok++;
+      const box = document.getElementById(`${prefix}_${cid}_res`);
+      box.classList.remove('hidden');
+      box.innerHTML = `<div class="font-bold mb-2 ${ok === 3 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">Kết quả: Bạn chọn đúng ${ok}/3 ý.</div>${c.sol}`;
+    }
+
+    // ==================== BÀI 11: 3 CÂU ĐÚNG/SAI HOÁN VỊ GENE ====================
+    const HVG_TF_SETS = [
+      {
+        id: 'h1', title: 'Bộ 1: Lai phân tích dị hợp tử đều (f = 40%)',
+        stem: 'Xét phép lai phân tích <span class="frac"><span>AB</span><span>ab</span></span> × <span class="frac"><span>ab</span><span>ab</span></span> với tần số hoán vị gene <b>f = 0,4</b> (40%). Mỗi nhận định sau là Đúng hay Sai?',
+        items: [
+          { k: 'a', t: 'Cơ thể <span class="frac"><span>AB</span><span>ab</span></span> tạo ra giao tử liên kết <span class="gene-ul">AB</span> = <span class="gene-ul">ab</span> = 0,3 (30%).', ans: true },
+          { k: 'b', t: 'Cơ thể <span class="frac"><span>AB</span><span>ab</span></span> tạo ra giao tử hoán vị <span class="gene-ul">Ab</span> = <span class="gene-ul">aB</span> = 0,2 (20%).', ans: true },
+          { k: 'c', t: 'Ở ruồi giấm, hoán vị gene chỉ xảy ra ở con cái; và ở mọi loài sinh vật khác hoán vị gene cũng chỉ xảy ra ở giới cái.', ans: false },
+          { k: 'd', t: 'Ở đời con phép lai trên, kiểu gene <span class="frac"><span>Ab</span><span>ab</span></span> chiếm tỉ lệ 20%.', ans: true }
+        ],
+        exp: 'a) Đúng: (1-0,4)/2 = 0,3. b) Đúng: 0,4/2 = 0,2. c) Sai: ở ruồi giấm chỉ xảy ra ở cái, nhưng nhiều loài khác xảy ra ở cả 2 giới (hoặc ở tằm chỉ xảy ra ở đực). d) Đúng: 0,2 × 1 = 0,2.'
+      },
+      {
+        id: 'h2', title: 'Bộ 2: Lai phân tích dị hợp tử đều (f = 20%)',
+        stem: 'Xét phép lai phân tích <span class="frac"><span>AB</span><span>ab</span></span> × <span class="frac"><span>ab</span><span>ab</span></span> với tần số hoán vị gene <b>f = 0,2</b> (20%). Mỗi nhận định sau là Đúng hay Sai?',
+        items: [
+          { k: 'a', t: 'Tỉ lệ mỗi loại giao tử liên kết (<span class="gene-ul">AB</span>, <span class="gene-ul">ab</span>) là 0,4 (40%).', ans: true },
+          { k: 'b', t: 'Tỉ lệ mỗi loại giao tử hoán vị (<span class="gene-ul">Ab</span>, <span class="gene-ul">aB</span>) là 0,1 (10%).', ans: true },
+          { k: 'c', t: 'Ở đời con, tổng tỉ lệ các kiểu hình giống bố mẹ chiếm 80%.', ans: true },
+          { k: 'd', t: 'Ở đời con, tổng tỉ lệ các kiểu hình tái tổ hợp chiếm 40%.', ans: false }
+        ],
+        exp: 'a) Đúng: (1-0,2)/2 = 0,4. b) Đúng: 0,2/2 = 0,1. c) Đúng: 40% + 40% = 80%. d) Sai: tái tổ hợp = 10% + 10% = 20% (= f).'
+      },
+      {
+        id: 'h3', title: 'Bộ 3 (Chống bẫy): Dị hợp tử chéo (f = 30%)',
+        stem: 'Xét phép lai phân tích <span class="frac"><span>Ab</span><span>aB</span></span> × <span class="frac"><span>ab</span><span>ab</span></span> với tần số hoán vị gene <b>f = 0,3</b> (30%). Mỗi nhận định sau là Đúng hay Sai?',
+        items: [
+          { k: 'a', t: 'Cơ sở tế bào học của hoán vị gene là trao đổi chéo giữa 2 chromatid khác nguồn gốc (không chị em) ở kì đầu giảm phân I.', ans: true },
+          { k: 'b', t: 'Giao tử liên kết của cơ thể <span class="frac"><span>Ab</span><span>aB</span></span> là <span class="gene-ul">Ab</span> = <span class="gene-ul">aB</span> = 0,35 (35%).', ans: true },
+          { k: 'c', t: 'Giao tử hoán vị của cơ thể <span class="frac"><span>Ab</span><span>aB</span></span> là <span class="gene-ul">AB</span> = <span class="gene-ul">ab</span> = 0,15 (15%).', ans: true },
+          { k: 'd', t: 'Ở đời con, kiểu gene đồng hợp lặn <span class="frac"><span>ab</span><span>ab</span></span> chiếm tỉ lệ 35%.', ans: false }
+        ],
+        exp: 'a) Đúng. b) Đúng: với dị hợp chéo Ab/aB thì Ab, aB là giao tử liên kết = (1-0,3)/2 = 0,35. c) Đúng: AB, ab là giao tử hoán vị = 0,3/2 = 0,15. d) Sai: ab/ab = 0,15 × 1 = 15%.'
+      }
+    ];
+
+    let hvgTfUser = {}; // prefix_hid -> { a: true/false, ..., checked: bool }
+
+    function renderHvgTfPractice(prefix) {
+      return `
+        <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 space-y-4">
+          <h3 class="text-base font-extrabold text-emerald-700 dark:text-emerald-400">Luyện tập 3 câu Đúng / Sai Hoán vị gene (Chuẩn thang điểm 0,1 – 0,25 – 0,5 – 1,0)</h3>
+          ${HVG_TF_SETS.map(q => {
+            const st = hvgTfUser[`${prefix}_${q.id}`] || {};
+            const checked = !!st.checked;
+            let rightCount = 0;
+            if (checked) q.items.forEach(it => { if (st[it.k] === it.ans) rightCount++; });
+            const scoreMap = [0, 0.1, 0.25, 0.5, 1.0];
+            return `
+              <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-3">
+                <div>
+                  <div class="text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-0.5">${q.title}</div>
+                  <div class="text-xs sm:text-sm font-semibold leading-relaxed">${q.stem}</div>
+                </div>
+                <div class="space-y-2">
+                  ${q.items.map(it => {
+                    const v = st[it.k];
+                    const isR = checked && v === it.ans;
+                    const isW = checked && v !== it.ans;
+                    return `
+                      <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border ${isR ? 'border-emerald-500' : isW ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700'} flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="text-xs"><b>${it.k})</b> ${it.t} ${checked ? `<span class="ml-1 font-bold ${it.ans ? 'text-emerald-600' : 'text-rose-600'}">[${it.ans ? 'Đúng' : 'Sai'}]</span>` : ''}</div>
+                        <div class="flex gap-1.5 shrink-0">
+                          <button onclick="setHvgTf('${prefix}','${q.id}','${it.k}',true)" class="px-2.5 py-1 rounded-lg text-xs font-bold border ${v===true ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-300 dark:border-slate-600'}">Đúng</button>
+                          <button onclick="setHvgTf('${prefix}','${q.id}','${it.k}',false)" class="px-2.5 py-1 rounded-lg text-xs font-bold border ${v===false ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-300 dark:border-slate-600'}">Sai</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                  <button onclick="checkHvgTf('${prefix}','${q.id}')" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Chấm điểm câu này</button>
+                  ${checked ? `<span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">Đúng ${rightCount}/4 ý → +${scoreMap[rightCount].toFixed(2).replace('.',',')} điểm</span>` : ''}
+                </div>
+                ${checked ? `<div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300"><b>Giải thích:</b> ${q.exp}</div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function setHvgTf(prefix, hid, k, val) {
+      const key = `${prefix}_${hid}`;
+      if (!hvgTfUser[key]) hvgTfUser[key] = {};
+      hvgTfUser[key][k] = val;
+      if (prefix === 'study') renderTopic(currentTopicId);
+      else switchDrillSection(currentDrillSection);
+    }
+    function checkHvgTf(prefix, hid) {
+      const key = `${prefix}_${hid}`;
+      if (!hvgTfUser[key]) hvgTfUser[key] = {};
+      hvgTfUser[key].checked = true;
+      if (prefix === 'study') renderTopic(currentTopicId);
+      else switchDrillSection(currentDrillSection);
+    }
+
+    // ==================== KHUNG GỢI Ý TRẢ LỜI 3 CÂU TỰ LUẬN (3,0 ĐIỂM) ====================
+    const ESSAY_FRAMEWORKS = [
+      {
+        id: 'ef1', badge: 'Câu Tự luận 1 (1,0 điểm) • Bài 10',
+        title: 'Khung trình bày Bài tập Bệnh mù màu / Máu khó đông trên NST X',
+        copyText: `BƯỚC 1: Quy ước allele & Xác định các kiểu gene
+- Quy ước: X^A quy định bình thường; X^a quy định bị bệnh (mù màu / máu khó đông), nằm trên vùng không tương đồng của NST X.
+- Giới nữ: X^A X^A (BT), X^A X^a (BT mang gene bệnh), X^a X^a (bị bệnh).
+- Giới nam: X^A Y (BT), X^a Y (bị bệnh).
+
+BƯỚC 2: Xác định / biện luận kiểu gene của bố mẹ (P)
+- Dựa vào đề bài suy ra KG của mẹ và bố (VD: Mẹ bình thường mang gene bệnh: X^A X^a; Bố bị bệnh: X^a Y).
+
+BƯỚC 3: Viết sơ đồ lai
+P: X^A X^a × X^a Y
+G_P: (1/2 X^A, 1/2 X^a) × (1/2 X^a, 1/2 Y)
+F1: 1/4 X^A X^a (gái BT) : 1/4 X^a X^a (gái bệnh) : 1/4 X^A Y (trai BT) : 1/4 X^a Y (trai bệnh).
+
+BƯỚC 4: Kết luận xác suất theo yêu cầu đề bài.`,
+        checklist: [
+          'Ghi rõ quy ước allele trội/lặn nằm trên vùng không tương đồng của NST X.',
+          'Xác định đúng kiểu gene của cả bố và mẹ (nếu suy luận ngược phải giải thích con trai nhận X^a từ mẹ).',
+          'Viết đầy đủ sơ đồ lai P → G_P → F1, ghi rõ cả tỉ lệ kiểu gene và kiểu hình.',
+          'Kết luận chính xác xác suất (phân biệt rõ "trên tổng số con" hay "nếu biết chắc là con trai/con gái").'
+        ],
+        bodyHtml: `
+          <div class="space-y-2 text-xs sm:text-sm leading-relaxed">
+            <p><b>Bước 1 – Quy ước & 5 kiểu gene:</b> X<sup>A</sup>: bình thường; X<sup>a</sup>: bị bệnh (trên vùng không tương đồng của NST X). Nữ: X<sup>A</sup>X<sup>A</sup>, X<sup>A</sup>X<sup>a</sup>, X<sup>a</sup>X<sup>a</sup>; Nam: X<sup>A</sup>Y, X<sup>a</sup>Y.</p>
+            <p><b>Bước 2 – Xác định/Biện luận P:</b> Ghi rõ kiểu gene của bố và mẹ theo đề bài.</p>
+            <p><b>Bước 3 – Sơ đồ lai:</b> Trình bày rõ 3 dòng <code>P</code> → <code>G<sub>P</sub></code> → <code>F<sub>1</sub></code> (đủ 4 tổ hợp nếu cả 2 bên cho 2 loại giao tử).</p>
+            <p><b>Bước 4 – Kết luận:</b> Trả lời đúng tỉ lệ phần trăm / phân số đề hỏi.</p>
+          </div>
+        `
+      },
+      {
+        id: 'ef2', badge: 'Câu Tự luận 2 (1,0 điểm) • Bài 12',
+        title: 'Khung trình bày Đột biến số lượng NST (Phân biệt Lệch bội & Đa bội)',
+        copyText: `1. Các dạng đột biến số lượng NST:
+- Đột biến lệch bội (dị bội): Thể ba (2n+1), thể một (2n-1), thể không (2n-2)...
+- Đột biến đa bội: Tự đa bội (3n, 4n, 5n...) và Dị đa bội (song lưỡng bội 2nA + 2nB).
+
+2. Phân biệt Lệch bội và Đa bội:
+- Khái niệm: Lệch bội thay đổi ở 1 hoặc 1 vài cặp NST; Đa bội tăng bội số nguyên (>2n) trên toàn bộ bộ NST.
+- Cơ chế: Lệch bội do rối loạn phân li 1/vài cặp NST trong giảm phân; Đa bội do không phân chia tế bào khi nguyên phân/giảm phân (tự đa bội) hoặc lai xa kèm đa bội hoá (dị đa bội, hoá chất colchicine).
+- Hậu quả/Đặc điểm: Lệch bội mất cân bằng gene nên thường gây hại/chết; Đa bội lẻ (3n) thường bất thụ tạo quả không hạt, đa bội chẵn (4n) ít hại hơn, cơ quan sinh dưỡng to.
+- Ví dụ: Lệch bội (Down thừa NST 21, Turner XO, Klinefelter XXY); Đa bội (dưa hấu, chuối, nho không hạt 3n; lúa mì 6n).`,
+        checklist: [
+          'Kể đủ 2 nhóm lớn: Lệch bội (2n+1, 2n−1, 2n−2) và Đa bội (tự đa bội, dị đa bội).',
+          'Nêu đúng điểm khác biệt cốt lõi: 1/vài cặp NST (lệch bội) vs toàn bộ bộ NST (đa bội).',
+          'Trình bày đúng cơ chế phát sinh (có nhắc hoá chất colchicine ở đa bội).',
+          'Lấy được ví dụ chính xác cho cả hai loại.'
+        ],
+        bodyHtml: `
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+            <table class="w-full text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800 font-bold">
+                <tr><th class="p-2.5">Tiêu chí</th><th class="p-2.5">Đột biến lệch bội</th><th class="p-2.5">Đột biến đa bội</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr><td class="p-2.5 font-semibold">Khái niệm</td><td class="p-2.5">Thay đổi số lượng ở <b>1 hoặc 1 vài cặp NST</b>.</td><td class="p-2.5">Tăng theo bội số nguyên (&gt;2n) trên <b>toàn bộ bộ NST</b>.</td></tr>
+                <tr><td class="p-2.5 font-semibold">Các dạng</td><td class="p-2.5">Thể ba (2n+1), thể một (2n−1), thể không (2n−2)...</td><td class="p-2.5">Tự đa bội (3n, 4n...) & Dị đa bội (2n<sub>A</sub>+2n<sub>B</sub>).</td></tr>
+                <tr><td class="p-2.5 font-semibold">Cơ chế</td><td class="p-2.5">Rối loạn phân li 1/vài cặp NST trong giảm phân.</td><td class="p-2.5">Không phân chia tế bào (nguyên/giảm phân) hoặc lai xa + đa bội hoá (colchicine).</td></tr>
+                <tr><td class="p-2.5 font-semibold">Hậu quả</td><td class="p-2.5">Mất cân bằng gene → thường gây hại hoặc chết.</td><td class="p-2.5">3n bất thụ (quả không hạt); 4n ít hại, cơ quan sinh dưỡng to.</td></tr>
+                <tr><td class="p-2.5 font-semibold">Ví dụ</td><td class="p-2.5">Down (3 NST 21), Turner (XO), Klinefelter (XXY).</td><td class="p-2.5">Chuối, dưa hấu không hạt (3n); lúa mì (6n).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        id: 'ef3', badge: 'Câu Tự luận 3 (1,0 điểm) • Bài 13',
+        title: 'Khung trình bày Câu hỏi mở về Y học tư vấn',
+        copyText: `1. Khái niệm & vai trò: Y học tư vấn cung cấp thông tin về nguyên nhân, cơ chế, xác suất mắc bệnh di truyền và biện pháp phòng tránh cho bệnh nhân và người có nguy cơ.
+2. Tư vấn trước hôn nhân: Giúp phát hiện các cặp đôi cùng mang allele lặn gây bệnh để tính xác suất sinh con bệnh (VD: cả 2 dị hợp bệnh tan máu bẩm sinh có 25% nguy cơ sinh con bệnh), đồng thời tránh kết hôn cận huyết.
+3. Sàng lọc trước sinh: Sử dụng kĩ thuật chọc lấy dịch ối (tuần 16) hoặc sinh thiết nhau thai (tuần 11–13) để phân tích NST và chỉ tiêu sinh hoá (đặc biệt ở phụ nữ lớn tuổi dễ sinh con mắc hội chứng Down).
+4. Giá trị thực tiễn & can thiệp sớm: Giúp bố mẹ kịp thời quyết định đình chỉ thai kì nếu thai nhi bị dị tật nặng không thể chữa trị; hoặc phát hiện sớm bệnh rối loạn chuyển hoá (galactose huyết, phenylketonuria) để áp dụng chế độ ăn kiêng phù hợp; xét nghiệm gene ung thư để chọn thuốc hướng đích.`,
+        checklist: [
+          'Nêu được khái niệm và vai trò chung của Y học tư vấn.',
+          'Giải thích vì sao cần tư vấn tiền hôn nhân (gene lặn, tan máu bẩm sinh 25%, tránh cận huyết).',
+          'Nêu đúng 2 kĩ thuật sàng lọc trước sinh: chọc dịch ối (tuần 16), sinh thiết nhau thai (tuần 11–13).',
+          'Nêu được giá trị thực tiễn (đình chỉ thai kì khi dị tật nặng; ăn kiêng sớm cho galactose huyết/PKU; thuốc hướng đích).'
+        ],
+        bodyHtml: `
+          <div class="space-y-2 text-xs sm:text-sm leading-relaxed">
+            <p><b>Đoạn văn mẫu dễ học thuộc:</b></p>
+            <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 italic">
+              "Y học tư vấn cung cấp thông tin về nguyên nhân, cơ chế, xác suất mắc bệnh và biện pháp phòng ngừa bệnh di truyền cho đời con. Trước khi kết hôn, các cặp đôi cần tư vấn di truyền để phát hiện nguy cơ cùng mang allele lặn gây bệnh (như bệnh tan máu bẩm sinh có 25% xác suất sinh con bệnh) và tránh kết hôn cận huyết. Khi mang thai, đặc biệt là phụ nữ lớn tuổi, cần sàng lọc trước sinh bằng kĩ thuật <b>chọc dịch ối</b> (tuần 16) hoặc <b>sinh thiết nhau thai</b> (tuần 11–13) để phát hiện sớm hội chứng Down và các dị tật bẩm sinh, từ đó kịp thời tư vấn đình chỉ thai kì nếu dị tật nặng, hoặc áp dụng chế độ ăn kiêng sớm cho trẻ mắc bệnh rối loạn chuyển hoá (galactose huyết, phenylketonuria) và chọn thuốc hướng đích trong điều trị ung thư."
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    function renderEssayFrameworkCards(filterId = null) {
+      const list = filterId ? ESSAY_FRAMEWORKS.filter(x => x.id === filterId) : ESSAY_FRAMEWORKS;
+      return `
+        <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 space-y-4">
+          <h3 class="text-base font-extrabold text-emerald-700 dark:text-emerald-400">${filterId ? 'Khung gợi ý trình bày câu Tự luận ăn trọn điểm' : 'Khung Gợi Ý Trả Lời 3 Câu Tự Luận (3,0 điểm)'}</h3>
+          ${list.map(ef => `
+            <details open class="group rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 overflow-hidden">
+              <summary class="p-4 cursor-pointer flex items-center justify-between gap-2 select-none hover:bg-slate-100/70 dark:hover:bg-slate-800">
+                <div>
+                  <span class="inline-block px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-300 text-[11px] font-bold mb-1">${ef.badge}</span>
+                  <div class="text-sm font-bold text-slate-900 dark:text-white">${ef.title}</div>
+                </div>
+                <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <div class="p-4 pt-0 space-y-3 border-t border-slate-200/70 dark:border-slate-700/70 mt-2 pt-3">
+                ${ef.bodyHtml}
+                <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                  <div class="text-xs font-bold text-slate-800 dark:text-slate-200 mb-1.5">Checklist ý ăn điểm:</div>
+                  <ul class="space-y-1 text-xs text-slate-600 dark:text-slate-300">
+                    ${ef.checklist.map(ch => `<li class="flex items-start gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span>${ch}</span></li>`).join('')}
+                  </ul>
+                </div>
+                <button onclick="copyEssayFramework('${ef.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 dark:bg-emerald-600 dark:hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+                  📋 Sao chép khung trình bày
+                </button>
+              </div>
+            </details>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function copyEssayFramework(efId) {
+      const ef = ESSAY_FRAMEWORKS.find(x => x.id === efId);
+      if (ef) copyTextFallback(ef.copyText);
+    }
+
+    // ==================== TAB 2: LUYỆN TỦ CHUYÊN SÂU CONTROLLER ====================
+    function switchDrillSection(sec) {
+      currentDrillSection = sec;
+      ['b7', 'b8', 'b9', 'b10', 'b11', 'essay'].forEach(k => {
+        const b = document.getElementById('drillNav_' + k);
+        if (!b) return;
+        b.className = k === sec
+          ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-emerald-600 text-white shadow-sm'
+          : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30';
+      });
+
+      const container = document.getElementById('drillContent');
+      if (sec === 'b7') {
+        container.innerHTML = renderFig71Widget('drill') + renderDrillMcqBlock('drill', 'b7', 'Bộ 6 câu trắc nghiệm gắn trực tiếp Hình 7.1');
+      } else if (sec === 'b8') {
+        container.innerHTML = renderMendelSplitTool('drill') + renderDrillMcqBlock('drill', 'b8', 'Bộ 6 câu luyện tập Bài 8 (Tách cặp lai & Tính giao tử)');
+        updateMendelTool('drill');
+      } else if (sec === 'b9') {
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm text-amber-900 dark:text-amber-200 mb-2">
+            <b>⚠️ Trọng tâm Bài 9:</b> Chiều cao cây = Thấp nhất + (Số allele trội × Mức tăng). Luôn nhớ <b>2 allele trội</b> có tới <b>3 kiểu gene</b> (<code>AaBb, AAbb, aaBB</code>)!
+          </div>
+          ${renderDrillMcqBlock('drill', 'b9', 'Bộ 6 câu luyện tập Bài 9 (Tương tác cộng gộp 2 cặp gene)')}
+        `;
+      } else if (sec === 'b10') {
+        container.innerHTML = renderXLinkedPractice('drill') + renderEssayFrameworkCards('ef1');
+      } else if (sec === 'b11') {
+        container.innerHTML = renderHvgTfPractice('drill');
+      } else if (sec === 'essay') {
+        container.innerHTML = renderEssayFrameworkCards(null);
+      }
+    }
+
+    // ==================== STUDY DATA (11 CHUYÊN ĐỀ — GIỮ NGUYÊN 100% + BỔ SUNG) ====================
     const TOPICS = [
       {
         id: 'b12', chapter: 1, short: 'Bài 1 & 2',
@@ -593,90 +1307,20 @@
       {
         id: 'b7', chapter: 2, short: 'Bài 7',
         title: 'Cấu trúc siêu hiển vi của NST (Hình 7.1)',
-        tags: '1 NLC (Hình ảnh)',
+        tags: '1 NLC (Hình ảnh) • +6 câu luyện tập',
         keywords: 'cấu trúc siêu hiển vi nst hình 7.1 nucleosome histone 2nm 10nm 700nm nguyên nhiễm sắc dị nhiễm sắc condensin khung nst chromatid',
         render: () => `
           <div class="space-y-5">
-            <p class="text-sm text-slate-600 dark:text-slate-300">Bấm trực tiếp vào <b>từng mốc trên sơ đồ mô phỏng Hình 7.1 (trang 37 SGK)</b> dưới đây để ôn tập đường kính và đặc điểm từng bậc xoắn của NST:</p>
-
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-              <!-- Interactive SVG -->
-              <div class="md:col-span-7 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 flex justify-center">
-                <svg viewBox="0 0 360 400" class="w-full max-w-[340px] h-auto select-none">
-                  <!-- Stage Brackets -->
-                  <text x="12" y="95" font-size="11" font-weight="700" fill="#64748b" transform="rotate(-90 12 95)">KÌ TRUNG GIAN</text>
-                  <line x1="22" y1="15" x2="22" y2="185" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 2"/>
-                  <text x="12" y="255" font-size="11" font-weight="700" fill="#64748b" transform="rotate(-90 12 255)">KÌ ĐẦU</text>
-                  <line x1="22" y1="195" x2="22" y2="285" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 2"/>
-                  <text x="12" y="365" font-size="11" font-weight="700" fill="#64748b" transform="rotate(-90 12 365)">KÌ GIỮA</text>
-                  <line x1="22" y1="295" x2="22" y2="390" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 2"/>
-
-                  <!-- 1. DNA 2nm -->
-                  <g class="hotspot-btn" onclick="selectNstHotspot('dna')">
-                    <rect x="40" y="15" width="295" height="44" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-                    <path d="M55 32 Q70 20 85 32 T115 32 T145 32" fill="none" stroke="#2563eb" stroke-width="2.5"/>
-                    <path d="M55 42 Q70 54 85 42 T115 42 T145 42" fill="none" stroke="#60a5fa" stroke-width="2.5"/>
-                    <text x="165" y="34" font-size="12" font-weight="700" fill="#1e3a8a">1. Phân tử DNA</text>
-                    <text x="165" y="49" font-size="10.5" fill="#1d4ed8">Đường kính: 2 nm</text>
-                  </g>
-
-                  <!-- 2. Nucleosome -->
-                  <g class="hotspot-btn" onclick="selectNstHotspot('nuc')">
-                    <rect x="40" y="72" width="295" height="48" rx="10" fill="#f0fdf4" stroke="#10b981" stroke-width="2"/>
-                    <circle cx="72" cy="96" r="12" fill="#059669"/>
-                    <circle cx="112" cy="96" r="12" fill="#059669"/>
-                    <line x1="84" y1="96" x2="100" y2="96" stroke="#2563eb" stroke-width="3"/>
-                    <text x="140" y="92" font-size="12" font-weight="700" fill="#064e3b">2. Nucleosome + DNA nối</text>
-                    <text x="140" y="108" font-size="10.5" fill="#047857">DNA (146 cặp nu) + 8 histone</text>
-                  </g>
-
-                  <!-- 3. Sợi 10nm -->
-                  <g class="hotspot-btn" onclick="selectNstHotspot('fiber10')">
-                    <rect x="40" y="133" width="295" height="50" rx="10" fill="#ecfeff" stroke="#06b6d4" stroke-width="2"/>
-                    <path d="M55 150 C70 140, 85 160, 100 150 C115 140, 125 160, 130 150" fill="none" stroke="#0891b2" stroke-width="2.5"/>
-                    <path d="M55 168 Q65 158 75 168 T95 168 T115 168" fill="none" stroke="#0e7490" stroke-width="4"/>
-                    <text x="145" y="154" font-size="12" font-weight="700" fill="#164e63">3. Sợi nhiễm sắc (10 nm)</text>
-                    <text x="145" y="170" font-size="10.5" fill="#0e7490">Nguyên nhiễm sắc & Dị nhiễm sắc</text>
-                  </g>
-
-                  <!-- 4. Condensin & Khung NST -->
-                  <g class="hotspot-btn" onclick="selectNstHotspot('condensin')">
-                    <rect x="40" y="205" width="295" height="65" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
-                    <circle cx="85" cy="238" r="18" fill="none" stroke="#ca8a04" stroke-width="3" stroke-dasharray="5 3"/>
-                    <circle cx="85" cy="238" r="7" fill="#ef4444"/>
-                    <text x="125" y="232" font-size="12" font-weight="700" fill="#713f12">4. Vòng Condensin II & I</text>
-                    <text x="125" y="250" font-size="10.5" fill="#854d0e">Tạo Khung NST, sợi 10 nm nhô vòng</text>
-                  </g>
-
-                  <!-- 5. Chromatid 700nm -->
-                  <g class="hotspot-btn" onclick="selectNstHotspot('chromatid')">
-                    <rect x="40" y="295" width="295" height="88" rx="10" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
-                    <path d="M72 308 C64 328, 76 335, 82 339 C76 343, 64 352, 72 372" fill="none" stroke="#7e22ce" stroke-width="11" stroke-linecap="round"/>
-                    <path d="M98 308 C106 328, 94 335, 88 339 C94 343, 106 352, 98 372" fill="none" stroke="#7e22ce" stroke-width="11" stroke-linecap="round"/>
-                    <circle cx="85" cy="339" r="5" fill="#f59e0b"/>
-                    <text x="125" y="334" font-size="12.5" font-weight="700" fill="#581c87">5. Chromatid xoắn cực đại</text>
-                    <text x="125" y="352" font-size="11" fill="#6b21a8">Đường kính: 700 nm (Kì giữa)</text>
-                  </g>
-                </svg>
-              </div>
-
-              <!-- Info Box -->
-              <div class="md:col-span-5">
-                <div id="nstInfoBox" class="p-4 sm:p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
-                  <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1">Chi tiết bậc xoắn</div>
-                  <h4 id="nstInfoTitle" class="text-base font-bold text-slate-900 dark:text-white mb-2">2. Nucleosome + DNA nối</h4>
-                  <p id="nstInfoDesc" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Mỗi nucleosome gồm 1 đoạn phân tử DNA (dài khoảng 146 cặp nucleotide) quấn quanh lõi gồm 8 phân tử protein <b>histone</b>. Các nucleosome nối với nhau bằng đoạn DNA nối tạo thành chuỗi nucleosome.</p>
-                </div>
-              </div>
-            </div>
+            ${renderFig71Widget('study')}
+            ${renderDrillMcqBlock('study', 'b7', 'Luyện tập nhanh: 6 câu trắc nghiệm gắn Hình 7.1')}
           </div>
         `
       },
       {
         id: 'b8', chapter: 2, short: 'Bài 8',
         title: 'Học thuyết di truyền Mendel',
-        tags: '3 NLC',
-        keywords: 'mendel phân li phân li độc lập cơ sở tế bào học giao tử kiểu gene aabb',
+        tags: '3 NLC • +Công cụ tách cặp & 6 câu',
+        keywords: 'mendel phân li phân li độc lập cơ sở tế bào học giao tử kiểu gene aabb tách cặp',
         render: () => `
           <div class="space-y-5 text-sm">
             <div>
@@ -708,17 +1352,20 @@
                 </ul>
               </div>
             </div>
+
+            ${renderMendelSplitTool('study')}
+            ${renderDrillMcqBlock('study', 'b8', 'Luyện tập chuyên sâu Bài 8 (6 câu theo mẫu cô giảng)')}
           </div>
         `
       },
       {
         id: 'b9', chapter: 2, short: 'Bài 9',
         title: 'Mở rộng học thuyết Mendel',
-        tags: '1 NLC • 1 TLN',
+        tags: '1 NLC • 1 TLN • +6 câu cộng gộp',
         keywords: 'mở rộng mendel tương tác cộng gộp chiều cao trội không hoàn toàn hoa mõm chó đồng trội nhóm máu abo',
         render: () => `
           <div class="space-y-6 text-sm">
-            <!-- Interactive Additive Gene Simulator -->
+            <!-- Interactive Additive Gene Simulator (Giữ nguyên) -->
             <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
               <h3 class="text-sm sm:text-base font-bold text-emerald-800 dark:text-emerald-300 mb-1">1. Mô phỏng Tương tác cộng gộp (1 câu NLC)</h3>
               <p class="text-xs text-slate-600 dark:text-slate-300 mb-3">Bài mẫu: Chiều cao cây do 2 cặp gene (A, a; B, b) tương tác cộng gộp. Cây thấp nhất <b>aabb = 80 cm</b>, mỗi allele trội làm cây cao thêm <b>5 cm</b>.</p>
@@ -755,13 +1402,15 @@
                 </div>
               </div>
             </div>
+
+            ${renderDrillMcqBlock('study', 'b9', 'Luyện tập chuyên sâu Bài 9 (6 câu Tương tác cộng gộp)')}
           </div>
         `
       },
       {
         id: 'b10', chapter: 2, short: 'Bài 10',
         title: 'Di truyền giới tính & liên kết giới tính',
-        tags: '1 Đ/S • 1 TL',
+        tags: '1 Đ/S • 1 TL • +3 dạng bài tập',
         keywords: 'giới tính xx xy zz zw xx xo sry xxx xxy xo yo mù màu máu khó đông liên kết giới tính',
         render: () => `
           <div class="space-y-5 text-sm">
@@ -793,13 +1442,16 @@
                 <div><b>• TH3:</b> Mẹ X<sup>A</sup>X<sup>a</sup> × Bố X<sup>a</sup>Y → 1/4 X<sup>A</sup>X<sup>a</sup> : 1/4 X<sup>a</sup>X<sup>a</sup> : 1/4 X<sup>A</sup>Y : 1/4 X<sup>a</sup>Y (con gái bệnh = 25%, con trai bệnh = 25%).</div>
               </div>
             </div>
+
+            ${renderXLinkedPractice('study')}
+            ${renderEssayFrameworkCards('ef1')}
           </div>
         `
       },
       {
         id: 'b11', chapter: 2, short: 'Bài 11',
         title: 'Liên kết gene & Hoán vị gene',
-        tags: '1 Đ/S',
+        tags: '1 Đ/S • +3 bộ Đúng/Sai',
         keywords: 'liên kết gene hoán vị gene trao đổi chéo chromatid kì đầu giảm phân 1 tần số f ruồi giấm',
         render: () => `
           <div class="space-y-5 text-sm">
@@ -813,7 +1465,7 @@
               </ul>
             </div>
 
-            <!-- Interactive Crossover Calculator -->
+            <!-- Interactive Crossover Calculator (Giữ nguyên) -->
             <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <h3 class="text-sm sm:text-base font-bold text-emerald-800 dark:text-emerald-300">2. Máy tính Lai phân tích có Hoán vị gene</h3>
@@ -841,6 +1493,8 @@
                 </div>
               </div>
             </div>
+
+            ${renderHvgTfPractice('study')}
           </div>
         `
       },
@@ -884,6 +1538,8 @@
                 </table>
               </div>
             </div>
+
+            ${renderEssayFrameworkCards('ef2')}
           </div>
         `
       },
@@ -917,6 +1573,8 @@
                 <li><b>Phát hiện & điều trị sớm:</b> Xét nghiệm hoá sinh ở trẻ sơ sinh phát hiện bệnh rối loạn chuyển hoá (<b>galactose huyết, phenylketonuria</b>) để áp dụng chế độ ăn kiêng phù hợp; xét nghiệm gene ung thư giúp chọn <b>thuốc hướng đích</b>.</li>
               </ul>
             </div>
+
+            ${renderEssayFrameworkCards('ef3')}
           </div>
         `
       }
@@ -1005,6 +1663,7 @@
         </div>
         ${topic.render()}
       `;
+      if (id === 'b8') updateMendelTool('study');
       renderSidebar();
     }
 
@@ -1061,21 +1720,6 @@
         box.className = 'mt-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs sm:text-sm text-rose-800 dark:text-rose-200';
         box.innerHTML = '<b>Trạng thái TẮT:</b> Protein ức chế (do <i>lacI</i> tạo ra) gắn chặt vào vùng <b>O</b> → ngăn cản RNA polymerase gắn vào vùng <b>P</b> → <b>KHÔNG</b> phiên mã 3 gene cấu trúc.';
       }
-    }
-
-    // Widget 3: NST Hotspots
-    const NST_INFO = {
-      dna: { t: '1. Phân tử DNA xoắn kép (2 nm)', d: 'Cấu trúc cơ bản của vật chất di truyền là phân tử DNA mạch kép xoắn đều, đường kính 2 nm.' },
-      nuc: { t: '2. Nucleosome + DNA nối', d: 'Mỗi nucleosome gồm đoạn DNA (~146 cặp nu) quấn quanh lõi 8 phân tử protein histone. Các nucleosome nối nhau qua đoạn DNA nối.' },
-      fiber10: { t: '3. Sợi nhiễm sắc (10 nm) – Kì trung gian', d: 'Chuỗi nucleosome có đường kính 10 nm, gồm vùng Nguyên nhiễm sắc (nucleosome cách xa nhau, chứa gene đang hoạt động) và vùng Dị nhiễm sắc (nucleosome sát nhau, chứa gene bất hoạt hoặc không chứa gene).' },
-      condensin: { t: '4. Vòng Condensin II & I – Kì đầu', d: 'Sợi 10 nm co xoắn nhờ các vòng protein condensin II và condensin I tạo thành khung NST; các vòng sợi 10 nm nhô ra ngoài làm NST ngắn lại, tăng chiều rộng.' },
-      chromatid: { t: '5. Chromatid xoắn cực đại (700 nm) – Kì giữa', d: 'Toàn bộ khung NST tiếp tục co xoắn, nén cực đại vào kì giữa tạo mỗi chromatid có đường kính khoảng 700 nm, quan sát rõ nhất dưới kính hiển vi quang học.' }
-    };
-    function selectNstHotspot(key) {
-      const info = NST_INFO[key];
-      if (!info) return;
-      document.getElementById('nstInfoTitle').textContent = info.t;
-      document.getElementById('nstInfoDesc').textContent = info.d;
     }
 
     // Widget 4: Additive Genes
@@ -1174,28 +1818,35 @@
         id: 'p1_6', num: 6, lesson: 'Bài 7',
         q: 'Quan sát sơ đồ cấu trúc siêu hiển vi của NST dưới đây. Cấu trúc ở vị trí số <b>(2)</b> và đường kính của chromatid ở vị trí số <b>(4)</b> lần lượt là:',
         svg: `
-          <div class="my-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex justify-center">
-            <svg viewBox="0 0 420 120" class="w-full max-w-[400px] h-auto">
+          <div class="my-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex justify-center overflow-x-auto">
+            <svg viewBox="0 0 460 135" class="w-full max-w-[440px] h-auto">
               <!-- (1) DNA -->
-              <rect x="10" y="25" width="75" height="65" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-              <text x="47" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">(1)</text>
-              <text x="47" y="65" text-anchor="middle" font-size="10" fill="#1e3a8a">DNA 2 nm</text>
-              <line x1="85" y1="57" x2="108" y2="57" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+              <rect x="6" y="20" width="88" height="92" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+              <text x="50" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">(1) DNA</text>
+              <path d="M22 60 Q36 48 50 60 T78 60" fill="none" stroke="#2563eb" stroke-width="2"/>
+              <path d="M22 70 Q36 82 50 70 T78 70" fill="none" stroke="#60a5fa" stroke-width="2"/>
+              <text x="50" y="98" text-anchor="middle" font-size="10" font-weight="600" fill="#1e3a8a">2 nm</text>
+              <line x1="94" y1="66" x2="112" y2="66" stroke="#64748b" stroke-width="2"/>
               <!-- (2) Nucleosome -->
-              <rect x="110" y="25" width="88" height="65" rx="8" fill="#f0fdf4" stroke="#10b981" stroke-width="2"/>
-              <circle cx="140" cy="58" r="10" fill="#059669"/>
-              <circle cx="168" cy="58" r="10" fill="#059669"/>
-              <text x="154" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">(2) ?</text>
-              <line x1="198" y1="57" x2="221" y2="57" stroke="#64748b" stroke-width="2"/>
-              <!-- (3) Sợi 10nm -->
-              <rect x="223" y="25" width="82" height="65" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
-              <text x="264" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#854d0e">(3)</text>
-              <text x="264" y="65" text-anchor="middle" font-size="10" fill="#713f12">Sợi 10 nm</text>
-              <line x1="305" y1="57" x2="328" y2="57" stroke="#64748b" stroke-width="2"/>
+              <rect x="114" y="20" width="102" height="92" rx="10" fill="#f0fdf4" stroke="#10b981" stroke-width="2"/>
+              <text x="165" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">(2) ?</text>
+              <circle cx="148" cy="66" r="11" fill="#059669"/><circle cx="182" cy="66" r="11" fill="#059669"/>
+              <line x1="159" y1="66" x2="171" y2="66" stroke="#2563eb" stroke-width="2.5"/>
+              <text x="165" y="98" text-anchor="middle" font-size="9.5" fill="#065f46">8 histone + DNA</text>
+              <line x1="216" y1="66" x2="234" y2="66" stroke="#64748b" stroke-width="2"/>
+              <!-- (3) Sợi 10nm & Condensin -->
+              <rect x="236" y="20" width="102" height="92" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+              <text x="287" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#854d0e">(3) Sợi 10 nm</text>
+              <path d="M254 74 C264 48, 278 48, 284 74 M288 74 C294 48, 308 48, 318 74" fill="none" stroke="#0891b2" stroke-width="2"/>
+              <text x="287" y="98" text-anchor="middle" font-size="9.5" fill="#713f12">Condensin I &amp; II</text>
+              <line x1="338" y1="66" x2="356" y2="66" stroke="#64748b" stroke-width="2"/>
               <!-- (4) Chromatid -->
-              <rect x="330" y="25" width="80" height="65" rx="8" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
-              <text x="370" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#6b21a8">(4) ?</text>
-              <text x="370" y="65" text-anchor="middle" font-size="10" fill="#581c87">Chromatid</text>
+              <rect x="358" y="20" width="96" height="92" rx="10" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+              <text x="406" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#6b21a8">(4) ? nm</text>
+              <path d="M396 48 C391 60, 399 64, 403 66 C399 68, 391 73, 396 84" fill="none" stroke="#7e22ce" stroke-width="7" stroke-linecap="round"/>
+              <path d="M416 48 C421 60, 413 64, 409 66 C413 68, 421 73, 416 84" fill="none" stroke="#7e22ce" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="406" cy="66" r="3.5" fill="#f59e0b"/>
+              <text x="406" y="100" text-anchor="middle" font-size="9.5" font-weight="600" fill="#581c87">Chromatid (Kì giữa)</text>
             </svg>
           </div>
         `,
@@ -1703,13 +2354,11 @@
     }
 
     function calculateAndShowScores() {
-      // P1: 0.25 each
       let s1 = 0;
       examP1.forEach(q => {
         const opt = q.opts.find(o => o.k === userAns.p1[q.id]);
         if (opt && opt.ok) s1 += 0.25;
       });
-      // P2: 1->0.1, 2->0.25, 3->0.5, 4->1.0
       const p2Map = [0, 0.1, 0.25, 0.5, 1.0];
       let s2 = 0;
       EXAM_P2.forEach(q => {
@@ -1717,13 +2366,11 @@
         const c = q.items.filter(it => ans[it.k] === it.ans).length;
         s2 += p2Map[c];
       });
-      // P3: 0.25 each
       let s3 = 0;
       EXAM_P3.forEach(q => {
         const norm = (userAns.p3[q.id] || '').trim().replace(',', '.').toLowerCase();
         if (q.ans.includes(norm)) s3 += 0.25;
       });
-      // P4: rubric
       let s4 = 0;
       EXAM_P4.forEach(q => {
         const rub = userAns.rubric[q.id] || {};

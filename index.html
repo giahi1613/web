@@ -163,7 +163,22 @@
             <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight">Luyện Tủ Chuyên Sâu Theo Đúng Mẫu Cô Giảng</h2>
             <p class="text-xs sm:text-sm text-emerald-50 mt-1">Hình 7.1 (8 chi tiết + 6 câu trắc nghiệm) • Bài 8 Tách cặp lai • Bài 9 Cộng gộp • Bài 10 Tự luận NST X • Bài 11 Đúng/Sai HVG • Khung 3 câu Tự luận</p>
           </div>
+          <button onclick="shuffleAllDrillMcq()" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-emerald-700 hover:bg-emerald-50 text-xs sm:text-sm font-bold shadow-sm transition-colors">
+            🔀 Xáo trộn đáp án &amp; Làm lại
+          </button>
         </div>
+      </div>
+
+      <!-- Sub-navigation pills for Drill -->
+      <div class="flex flex-wrap gap-2 mb-6" id="drillSubNav">
+        <button onclick="switchDrillSection('all')" id="drillNav_all" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-emerald-600 text-white shadow-sm">Tất cả</button>
+        <button onclick="switchDrillSection('b7')" id="drillNav_b7" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30">Hình 7.1 (Bài 7)</button>
+        <button onclick="switchDrillSection('b8')" id="drillNav_b8" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30">Bài 8 (Tách cặp)</button>
+        <button onclick="switchDrillSection('b9')" id="drillNav_b9" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30">Bài 9 (Cộng gộp)</button>
+        <button onclick="switchDrillSection('b10')" id="drillNav_b10" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30">Bài 10 (Tự luận NST X)</button>
+        <button onclick="switchDrillSection('b11')" id="drillNav_b11" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30">Bài 11 (Đ/S Hoán vị)</button>
+        <button onclick="switchDrillSection('essay')" id="drillNav_essay" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30">Khung 3 câu TL</button>
+      </div>
       </div>
 
       <!-- Sub-navigation pills for Drill -->
@@ -332,7 +347,7 @@
     let doneTopics = JSON.parse(localStorage.getItem(STORAGE_KEY_DONE) || '[]');
     let currentChapterFilter = 'all';
     let currentTopicId = 'b12';
-    let currentDrillSection = 'b7';
+    let currentDrillSection = 'all';
     let nstQuizMode = {}; // keyed by prefix: true = hide labels (check mode), false = explore mode
 
     // Theme init
@@ -1215,9 +1230,26 @@ BƯỚC 4: Kết luận xác suất theo yêu cầu đề bài.`,
     }
 
     // ==================== TAB 2: LUYỆN TỦ CHUYÊN SÂU CONTROLLER ====================
+    function shuffleAllDrillMcq() {
+      ['b7', 'b8', 'b9'].forEach(setKey => {
+        drillMcqSets[setKey] = DRILL_MCQS_BASE[setKey].map(q => ({
+          ...q,
+          opts: shuffleArray(q.opts)
+        }));
+        DRILL_MCQS_BASE[setKey].forEach(q => {
+          delete drillMcqUser[`drill_${q.id}`];
+        });
+      });
+      HVG_TF_SETS.forEach(q => {
+        delete hvgTfUser[`drill_${q.id}`];
+      });
+      showToast('Đã xáo trộn toàn bộ đáp án & làm mới Tab Luyện tủ!');
+      switchDrillSection(currentDrillSection);
+    }
+
     function switchDrillSection(sec) {
       currentDrillSection = sec;
-      ['b7', 'b8', 'b9', 'b10', 'b11', 'essay'].forEach(k => {
+      ['all', 'b7', 'b8', 'b9', 'b10', 'b11', 'essay'].forEach(k => {
         const b = document.getElementById('drillNav_' + k);
         if (!b) return;
         b.className = k === sec
@@ -1225,24 +1257,47 @@ BƯỚC 4: Kết luận xác suất theo yêu cầu đề bài.`,
           : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30';
       });
 
+      const secB7 = () => renderFig71Widget('drill') + renderDrillMcqBlock('drill', 'b7', 'Phần 1 • Bộ 6 câu trắc nghiệm gắn trực tiếp Hình 7.1 (Đáp án rải đều A–D)');
+      const secB8 = () => renderRandomMendelCard() + renderDrillMcqBlock('drill', 'b8', 'Phần 2 • Bộ 6 câu biến thể mới Bài 8 (Tách cặp lai & Giao tử)');
+      const secB9 = () => `
+        <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm text-amber-900 dark:text-amber-200 mb-2">
+          <b>⚠️ Trọng tâm Bài 9:</b> 6 câu biến thể mới hoàn toàn (khối lượng quả, chiều cao 60–100 cm, 50 cm, màu da 3 cặp gene...). Luôn nhớ <b>2 allele trội</b> có tới <b>3 kiểu gene</b> (<code>AaBb, AAbb, aaBB</code>)!
+        </div>
+        ${renderDrillMcqBlock('drill', 'b9', 'Phần 3 • Bộ 6 câu biến thể mới Bài 9 (Tương tác cộng gộp)')}
+      `;
+      const secB10 = () => renderXLinkedNewDrill();
+      const secB11 = () => renderHvgTfPractice('drill');
+      const secEssay = () => renderEssayFrameworkCards(null);
+
       const container = document.getElementById('drillContent');
-      if (sec === 'b7') {
-        container.innerHTML = renderFig71Widget('drill') + renderDrillMcqBlock('drill', 'b7', 'Bộ 6 câu trắc nghiệm gắn trực tiếp Hình 7.1 (Đáp án rải đều A–D)');
-      } else if (sec === 'b8') {
-        container.innerHTML = renderRandomMendelCard() + renderDrillMcqBlock('drill', 'b8', 'Bộ 6 câu biến thể mới Bài 8 (Tách cặp lai & Giao tử)');
-      } else if (sec === 'b9') {
+      if (sec === 'all') {
         container.innerHTML = `
-          <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm text-amber-900 dark:text-amber-200 mb-2">
-            <b>⚠️ Trọng tâm Bài 9:</b> 6 câu biến thể mới hoàn toàn (khối lượng quả, chiều cao 60–100 cm, 50 cm, màu da 3 cặp gene...). Luôn nhớ <b>2 allele trội</b> có tới <b>3 kiểu gene</b> (<code>AaBb, AAbb, aaBB</code>)!
+          <div class="space-y-10">
+            <div>${secB7()}</div>
+            <hr class="border-slate-200 dark:border-slate-800" />
+            <div>${secB8()}</div>
+            <hr class="border-slate-200 dark:border-slate-800" />
+            <div>${secB9()}</div>
+            <hr class="border-slate-200 dark:border-slate-800" />
+            <div>${secB10()}</div>
+            <hr class="border-slate-200 dark:border-slate-800" />
+            <div>${secB11()}</div>
+            <hr class="border-slate-200 dark:border-slate-800" />
+            <div>${secEssay()}</div>
           </div>
-          ${renderDrillMcqBlock('drill', 'b9', 'Bộ 6 câu biến thể mới Bài 9 (Tương tác cộng gộp)')}
         `;
+      } else if (sec === 'b7') {
+        container.innerHTML = secB7();
+      } else if (sec === 'b8') {
+        container.innerHTML = secB8();
+      } else if (sec === 'b9') {
+        container.innerHTML = secB9();
       } else if (sec === 'b10') {
-        container.innerHTML = renderXLinkedNewDrill();
+        container.innerHTML = secB10();
       } else if (sec === 'b11') {
-        container.innerHTML = renderHvgTfPractice('drill');
+        container.innerHTML = secB11();
       } else if (sec === 'essay') {
-        container.innerHTML = renderEssayFrameworkCards(null);
+        container.innerHTML = secEssay();
       }
     }
 
@@ -1661,188 +1716,6 @@ BƯỚC 4: Kết luận xác suất theo yêu cầu đề bài.`,
                 </div>
               </div>
             </div>
-          </div>
-        `
-      },
-      {
-        id: 'b8', chapter: 2, short: 'Bài 8',
-        title: 'Học thuyết di truyền Mendel',
-        tags: '3 NLC • +Công cụ tách cặp & 6 câu',
-        keywords: 'mendel phân li phân li độc lập cơ sở tế bào học giao tử kiểu gene aabb tách cặp',
-        render: () => `
-          <div class="space-y-5 text-sm">
-            <div>
-              <h3 class="text-base font-bold text-emerald-700 dark:text-emerald-400 mb-2">1. Cơ sở tế bào học</h3>
-              <ul class="list-disc pl-5 space-y-1.5">
-                <li><b>Quy luật phân li:</b> Sự phân li đồng đều của cặp allele nằm trên cặp NST tương đồng về các giao tử trong giảm phân và sự tổ hợp ngẫu nhiên trong thụ tinh.</li>
-                <li><b>Quy luật phân li độc lập:</b> Các cặp allele nằm trên <b>các cặp NST tương đồng khác nhau</b> phân li độc lập trong giảm phân và tổ hợp ngẫu nhiên trong thụ tinh.</li>
-              </ul>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-                <h4 class="font-bold text-slate-900 dark:text-white mb-2">2. Tính số loại & tỉ lệ giao tử</h4>
-                <p class="text-xs text-slate-600 dark:text-slate-300 mb-2">Cơ thể có <i>n</i> cặp gene dị hợp phân li độc lập cho <b>2<sup>n</sup></b> loại giao tử bằng nhau.</p>
-                <ul class="space-y-1 text-xs">
-                  <li>• <b>AaBb</b> (n = 2) → 4 loại: <b>AB = Ab = aB = ab = 1/4</b>.</li>
-                  <li>• <b>AA</b> (n = 0) → 1 loại duy nhất: <b>A = 100%</b>.</li>
-                </ul>
-              </div>
-
-              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-                <h4 class="font-bold text-slate-900 dark:text-white mb-2">3. Tách cặp tính tỉ lệ kiểu gene</h4>
-                <p class="text-xs text-slate-600 dark:text-slate-300 mb-2"><b>VD mẫu:</b> Phép lai <b>AaBb × aaBb</b></p>
-                <ul class="space-y-1 text-xs">
-                  <li>• Tách cặp: (Aa × aa) → 1/2 Aa : 1/2 aa</li>
-                  <li>• Tách cặp: (Bb × Bb) → 1/4 BB : 2/4 Bb : 1/4 bb</li>
-                  <li>• Tỉ lệ <b>aabb</b> = 1/2 × 1/4 = <b class="text-emerald-600 dark:text-emerald-400">1/8</b></li>
-                  <li>• Tỉ lệ <b>AaBb</b> = 1/2 × 2/4 = <b class="text-emerald-600 dark:text-emerald-400">1/4</b></li>
-                </ul>
-              </div>
-            </div>
-
-            ${renderMendelSplitTool('study')}
-            ${renderDrillMcqBlock('study', 'b8', 'Luyện tập chuyên sâu Bài 8 (6 câu theo mẫu cô giảng)')}
-          </div>
-        `
-      },
-      {
-        id: 'b9', chapter: 2, short: 'Bài 9',
-        title: 'Mở rộng học thuyết Mendel',
-        tags: '1 NLC • 1 TLN • +6 câu cộng gộp',
-        keywords: 'mở rộng mendel tương tác cộng gộp chiều cao trội không hoàn toàn hoa mõm chó đồng trội nhóm máu abo',
-        render: () => `
-          <div class="space-y-6 text-sm">
-            <!-- Interactive Additive Gene Simulator (Giữ nguyên) -->
-            <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
-              <h3 class="text-sm sm:text-base font-bold text-emerald-800 dark:text-emerald-300 mb-1">1. Mô phỏng Tương tác cộng gộp (1 câu NLC)</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300 mb-3">Bài mẫu: Chiều cao cây do 2 cặp gene (A, a; B, b) tương tác cộng gộp. Cây thấp nhất <b>aabb = 80 cm</b>, mỗi allele trội làm cây cao thêm <b>5 cm</b>.</p>
-
-              <div class="flex flex-wrap gap-2 mb-4">
-                ${[0,1,2,3,4].map(m => `<button onclick="setAdditiveAlleles(${m})" id="addBtn${m}" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all ${m===4 ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700'}">${m} allele trội</button>`).join('')}
-              </div>
-
-              <div id="additiveResult" class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Chiều cao cây</div>
-                  <div id="addHeight" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">100 cm <span class="text-xs font-semibold text-slate-500">(Cao nhất)</span></div>
-                  <div class="text-xs mt-1.5">Kiểu gene (<span id="addCount" class="font-bold">1</span> loại): <span id="addGenotypes" class="font-mono font-bold text-slate-800 dark:text-slate-200">AABB</span></div>
-                </div>
-                <div class="w-full sm:w-44">
-                  <div class="text-[11px] text-slate-500 mb-1">Minh hoạ chiều cao</div>
-                  <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                    <div id="addBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 100%"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <h3 class="text-base font-bold text-emerald-700 dark:text-emerald-400 mb-2">2. Trội không hoàn toàn & Đồng trội (1 câu TLN)</h3>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-                  <div class="font-bold text-slate-900 dark:text-white mb-1">🌸 Trội không hoàn toàn (Trung gian)</div>
-                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Allele trội không lấn át hoàn toàn allele lặn → dị hợp có kiểu hình trung gian.<br><b>VD:</b> Hoa mõm chó đỏ (A<sub>1</sub>A<sub>1</sub>) × trắng (A<sub>2</sub>A<sub>2</sub>) → F<sub>1</sub>: 100% hoa hồng (A<sub>1</sub>A<sub>2</sub>). F<sub>2</sub>: 1 đỏ (25%) : <b>2 hồng (50%)</b> : 1 trắng (25%).</p>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-                  <div class="font-bold text-slate-900 dark:text-white mb-1">🩸 Đồng trội</div>
-                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Cả 2 allele khác nhau của cùng 1 gene đều biểu hiện kiểu hình riêng trên cơ thể dị hợp.<br><b>VD:</b> Nhóm máu ABO ở người (I<sup>A</sup>, I<sup>B</sup>, I<sup>O</sup>). Kiểu gene <b>I<sup>A</sup>I<sup>B</sup></b> biểu hiện cả kháng nguyên A và B → <b>nhóm máu AB</b>.</p>
-                </div>
-              </div>
-            </div>
-
-            ${renderDrillMcqBlock('study', 'b9', 'Luyện tập chuyên sâu Bài 9 (6 câu Tương tác cộng gộp)')}
-          </div>
-        `
-      },
-      {
-        id: 'b10', chapter: 2, short: 'Bài 10',
-        title: 'Di truyền giới tính & liên kết giới tính',
-        tags: '1 Đ/S • 1 TL • +3 dạng bài tập',
-        keywords: 'giới tính xx xy zz zw xx xo sry xxx xxy xo yo mù màu máu khó đông liên kết giới tính',
-        render: () => `
-          <div class="space-y-5 text-sm">
-            <div>
-              <h3 class="text-base font-bold text-emerald-700 dark:text-emerald-400 mb-2">1. Di truyền giới tính & rối loạn phân li NST giới tính (1 câu Đ/S)</h3>
-              <ul class="list-disc pl-5 space-y-1.5">
-                <li><b>Kiểu XX (cái) – XY (đực):</b> Người, thú khác, ruồi giấm (Ở người, gene <i>SRY</i> trên NST Y quy định giới tính nam).</li>
-                <li><b>Kiểu ZZ (đực) – ZW (cái):</b> Chim, gà, bướm, tằm, một số loài cá.</li>
-                <li><b>Kiểu XX (cái) – XO (đực):</b> Châu chấu, dế, một số côn trùng.</li>
-                <li><b>Cơ chế ở người:</b> Mẹ (XX) tạo 1 loại trứng X; Bố (XY) tạo 2 loại tinh trùng X, Y ngang nhau → <b>Bố quyết định giới tính con</b> (tỉ lệ 1:1).</li>
-                <li><b>Rối loạn phân li ở mẹ:</b> Cặp XX không phân li tạo giao tử (XX) và (O), kết hợp tinh trùng (X), (Y) tạo: <b>XXX</b> (siêu nữ), <b>XXY</b> (Klinefelter), <b>XO</b> (Turner), <b>YO</b> (chết từ hợp tử do không có X).</li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 class="text-base font-bold text-emerald-700 dark:text-emerald-400 mb-2">2. Bệnh mù màu, máu khó đông trên NST X (1 câu Tự luận)</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300 mb-2">Do <b>allele lặn (a)</b> nằm trên vùng không tương đồng của NST X quy định (A: bình thường, a: bị bệnh).</p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs">
-                  <b>Giới nữ (3 kiểu gene):</b><br>• X<sup>A</sup>X<sup>A</sup>: Bình thường (không mang gene bệnh)<br>• X<sup>A</sup>X<sup>a</sup>: Bình thường (mang gene bệnh)<br>• X<sup>a</sup>X<sup>a</sup>: Bị bệnh
-                </div>
-                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs">
-                  <b>Giới nam (2 kiểu gene):</b><br>• X<sup>A</sup>Y: Bình thường<br>• X<sup>a</sup>Y: Bị bệnh
-                </div>
-              </div>
-              <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs space-y-1.5">
-                <div><b>• TH1:</b> Mẹ X<sup>A</sup>X<sup>A</sup> × Bố X<sup>a</sup>Y → 1/2 X<sup>A</sup>X<sup>a</sup> : 1/2 X<sup>A</sup>Y (100% con bình thường).</div>
-                <div><b>• TH2:</b> Mẹ X<sup>A</sup>X<sup>a</sup> × Bố X<sup>A</sup>Y → 1/4 X<sup>A</sup>X<sup>A</sup> : 1/4 X<sup>A</sup>X<sup>a</sup> : 1/4 X<sup>A</sup>Y : 1/4 X<sup>a</sup>Y (con trai bị bệnh = 25%).</div>
-                <div><b>• TH3:</b> Mẹ X<sup>A</sup>X<sup>a</sup> × Bố X<sup>a</sup>Y → 1/4 X<sup>A</sup>X<sup>a</sup> : 1/4 X<sup>a</sup>X<sup>a</sup> : 1/4 X<sup>A</sup>Y : 1/4 X<sup>a</sup>Y (con gái bệnh = 25%, con trai bệnh = 25%).</div>
-              </div>
-            </div>
-
-            ${renderXLinkedPractice('study')}
-            ${renderEssayFrameworkCards('ef1')}
-          </div>
-        `
-      },
-      {
-        id: 'b11', chapter: 2, short: 'Bài 11',
-        title: 'Liên kết gene & Hoán vị gene',
-        tags: '1 Đ/S • +3 bộ Đúng/Sai',
-        keywords: 'liên kết gene hoán vị gene trao đổi chéo chromatid kì đầu giảm phân 1 tần số f ruồi giấm',
-        render: () => `
-          <div class="space-y-5 text-sm">
-            <div>
-              <h3 class="text-base font-bold text-emerald-700 dark:text-emerald-400 mb-2">1. Lí thuyết trọng tâm</h3>
-              <ul class="list-disc pl-5 space-y-1.5">
-                <li><b>Liên kết gene:</b> Các gene nằm trên cùng một NST luôn di truyền cùng nhau.</li>
-                <li><b>Hoán vị gene:</b> Các allele tương ứng trao đổi vị trí trên cặp NST tương đồng, tạo tổ hợp gene mới.</li>
-                <li><b>Cơ sở tế bào học:</b> Trao đổi chéo giữa các <b>chromatid khác nguồn gốc (không chị em)</b> của cặp NST kép tương đồng ở <b>kì đầu giảm phân I</b>.</li>
-                <li><b>Tần số hoán vị:</b> Luôn <b>f &le; 50%</b>. <i>Lưu ý:</i> Ở ruồi giấm, hoán vị chỉ xảy ra ở <b>con cái</b> (không xảy ra ở con đực).</li>
-              </ul>
-            </div>
-
-            <!-- Interactive Crossover Calculator (Giữ nguyên) -->
-            <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <h3 class="text-sm sm:text-base font-bold text-emerald-800 dark:text-emerald-300">2. Máy tính Lai phân tích có Hoán vị gene</h3>
-                <span class="text-xs font-semibold">Phép lai: <span class="frac"><span>AB</span><span>ab</span></span> × <span class="frac"><span>ab</span><span>ab</span></span></span>
-              </div>
-
-              <div class="mb-4">
-                <div class="flex justify-between text-xs font-semibold mb-1">
-                  <span>Tần số hoán vị gene (f):</span>
-                  <span id="hvFreqLabel" class="text-emerald-700 dark:text-emerald-300 font-bold">40% (f = 0,4)</span>
-                </div>
-                <input id="hvSlider" type="range" min="0" max="50" step="2" value="40" oninput="updateHvCalc()" class="w-full accent-emerald-600 cursor-pointer" />
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800">
-                  <div class="font-bold text-slate-700 dark:text-slate-200 mb-1">Giao tử liên kết = (1 − f) / 2</div>
-                  <div class="text-sm font-bold text-emerald-600 dark:text-emerald-400"><span class="gene-ul">AB</span> = <span class="gene-ul">ab</span> = <span id="hvLinkVal">0,30 (30%)</span></div>
-                  <div class="mt-1 text-slate-500">Đời con <span class="frac"><span>AB</span><span>ab</span></span> = <span class="frac"><span>ab</span><span>ab</span></span> = <span id="hvLinkOff">30%</span></div>
-                </div>
-                <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800">
-                  <div class="font-bold text-slate-700 dark:text-slate-200 mb-1">Giao tử hoán vị = f / 2</div>
-                  <div class="text-sm font-bold text-amber-600 dark:text-amber-400"><span class="gene-ul">Ab</span> = <span class="gene-ul">aB</span> = <span id="hvCrossVal">0,20 (20%)</span></div>
-                  <div class="mt-1 text-slate-500">Đời con <span class="frac"><span>Ab</span><span>ab</span></span> = <span class="frac"><span>aB</span><span>ab</span></span> = <span id="hvCrossOff">20%</span></div>
-                </div>
-              </div>
-            </div>
-
-            ${renderHvgTfPractice('study')}
           </div>
         `
       },

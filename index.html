@@ -560,48 +560,252 @@
     }
 
     // ==================== GENERIC INLINE MCQ DRILL ENGINE ====================
-    const DRILL_MCQS = {
+    const DRILL_MCQS_BASE = {
       b7: [
-        { id: 'd7_1', q: 'Quan sát Hình 7.1, vị trí số <b>(1)</b>, <b>(3)</b> và <b>(8)</b> có đường kính lần lượt là:', opts: ['2 nm; 10 nm; 700 nm.', '2 nm; 30 nm; 300 nm.', '10 nm; 300 nm; 700 nm.', '2 nm; 10 nm; 1400 nm.'], ans: 0, exp: 'DNA xoắn kép (1) = 2 nm; sợi nhiễm sắc (3) = 10 nm; mỗi chromatid ở kì giữa (8) = 700 nm.' },
-        { id: 'd7_2', q: 'Cấu trúc số <b>(2) – Nucleosome</b> trên Hình 7.1 được cấu tạo từ:', opts: ['8 phân tử protein histone và một đoạn DNA dài khoảng 146 cặp nucleotide quấn quanh.', '4 phân tử protein condensin và một đoạn DNA dài 300 cặp nucleotide.', '6 phân tử protein histone và một đoạn mRNA dài 146 nucleotide.', '8 phân tử protein phi histone và toàn bộ một phân tử DNA.'], ans: 0, exp: 'Mỗi nucleosome gồm lõi 8 phân tử protein histone được 1 đoạn DNA dài khoảng 146 cặp nucleotide quấn quanh.' },
-        { id: 'd7_3', q: 'Trên sợi nhiễm sắc 10 nm ở kì trung gian, điểm khác biệt giữa vùng <b>(3) Nguyên nhiễm sắc</b> và vùng <b>(4) Dị nhiễm sắc</b> là:', opts: ['Vùng (3) có các nucleosome cách xa nhau và chứa các gene đang hoạt động; vùng (4) có các nucleosome sát nhau và chứa gene bất hoạt hoặc không chứa gene.', 'Vùng (3) nằm ở tâm động và đầu mút; vùng (4) chứa toàn bộ các gene đang phiên mã.', 'Vùng (3) chỉ xuất hiện ở kì giữa; vùng (4) chỉ xuất hiện ở kì đầu.', 'Vùng (3) có đường kính 700 nm; vùng (4) có đường kính 2 nm.'], ans: 0, exp: 'Nguyên nhiễm sắc (3): nucleosome cách xa nhau, chứa gene hoạt động. Dị nhiễm sắc (4): nucleosome sát nhau, chứa gene bất hoạt hoặc không chứa gene (tâm động, đầu mút).' },
-        { id: 'd7_4', q: 'Trong kì đầu của quá trình phân bào, hai loại protein dạng vòng nào ở vị trí <b>(5)</b> và <b>(6)</b> liên kết tạo nên bộ khung NST?', opts: ['Condensin II và Condensin I.', 'Histone H1 và Histone H2A.', 'DNA polymerase và RNA polymerase.', 'Restrictase và Ligase.'], ans: 0, exp: 'Ở kì đầu, sợi 10 nm co xoắn nhờ các vòng protein Condensin II (5) và Condensin I (6) tạo bộ khung NST.' },
-        { id: 'd7_5', q: 'Ở cấu trúc số <b>(7) – Khung NST</b>, việc các vòng sợi 10 nm xếp chồng sát nhau quanh lõi khung có tác dụng:', opts: ['Làm giảm mạnh chiều dài và tăng dần chiều rộng của NST.', 'Làm dãn xoắn hoàn toàn DNA để phiên mã.', 'Tách đôi hai chromatid chị em về hai cực tế bào.', 'Phá vỡ các liên kết hydrogen giữa 2 mạch DNA.'], ans: 0, exp: 'Khung NST co xoắn và nén chặt các vòng sợi 10 nm giúp chiều dài NST giảm mạnh và tăng chiều rộng.' },
-        { id: 'd7_6', q: 'Hình thái và cấu trúc đặc trưng của NST ở vị trí số <b>(8)</b> được quan sát rõ nhất dưới kính hiển vi quang học vào kì nào?', opts: ['Kì giữa.', 'Kì trung gian.', 'Kì đầu.', 'Kì cuối.'], ans: 0, exp: 'Vào kì giữa, NST co xoắn cực đại (chromatid đường kính 700 nm) nên quan sát rõ nhất dưới kính hiển vi quang học.' }
+        {
+          id: 'd7_1',
+          q: 'Chi tiết số <b>(2)</b> trên Hình 7.1 được cấu tạo từ 8 phân tử protein histone và một đoạn DNA dài khoảng 146 cặp nucleotide là cấu trúc nào?',
+          opts: [
+            { t: 'Khung NST.', ok: false },
+            { t: 'Nucleosome.', ok: true },
+            { t: 'Condensin I.', ok: false },
+            { t: 'Chromatid.', ok: false }
+          ],
+          exp: 'Đáp án đúng: Nucleosome — gồm lõi 8 phân tử protein histone được 1 đoạn DNA (~146 cặp nucleotide) quấn quanh.'
+        },
+        {
+          id: 'd7_2',
+          q: 'Vùng có các nucleosome nằm cách xa nhau và thường chứa các gene đang hoạt động (chi tiết số <b>3</b> trên Hình 7.1) gọi là gì?',
+          opts: [
+            { t: 'Dị nhiễm sắc.', ok: false },
+            { t: 'Tâm động.', ok: false },
+            { t: 'Khung NST.', ok: false },
+            { t: 'Nguyên nhiễm sắc.', ok: true }
+          ],
+          exp: 'Vùng nguyên nhiễm sắc có các nucleosome nằm cách xa nhau, dãn xoắn nên thường chứa các gene đang hoạt động (phiên mã).'
+        },
+        {
+          id: 'd7_3',
+          q: 'Ở kì đầu, hai loại protein dạng vòng nào liên kết tạo bộ khung kéo sợi 10 nm thành các vòng nhô ra ngoài (chi tiết số <b>5 & 6</b>)?',
+          opts: [
+            { t: 'Condensin II và Condensin I.', ok: true },
+            { t: 'Histone và Polymerase.', ok: false },
+            { t: 'Tubulin và Actin.', ok: false },
+            { t: 'Ligase và Restrictase.', ok: false }
+          ],
+          exp: 'Ở kì đầu, Condensin II (5) và Condensin I (6) tạo nên bộ khung NST, kéo sợi nhiễm sắc 10 nm thành các vòng nhô ra ngoài.'
+        },
+        {
+          id: 'd7_4',
+          q: 'Đường kính của phân tử DNA (số <b>1</b>), chuỗi nucleosome ở kì trung gian (số <b>3</b>) và mỗi chromatid ở kì giữa (số <b>8</b>) lần lượt là:',
+          opts: [
+            { t: '2 nm – 30 nm – 300 nm.', ok: false },
+            { t: '10 nm – 300 nm – 700 nm.', ok: false },
+            { t: '2 nm – 10 nm – 700 nm.', ok: true },
+            { t: '2 nm – 10 nm – 1400 nm.', ok: false }
+          ],
+          exp: 'Chuẩn Hình 7.1 (SGK KNTT tr.37): Phân tử DNA = 2 nm; sợi nhiễm sắc (chuỗi nucleosome) = 10 nm; mỗi chromatid ở kì giữa = 700 nm.'
+        },
+        {
+          id: 'd7_5',
+          q: 'Vùng dị nhiễm sắc (chi tiết số <b>4</b> trên Hình 7.1) có đặc điểm nào sau đây?',
+          opts: [
+            { t: 'Nucleosome nằm xa nhau, phiên mã mạnh.', ok: false },
+            { t: 'Nucleosome nằm sát nhau, không chứa gene hoặc chứa gene bị bất hoạt.', ok: true },
+            { t: 'Chỉ xuất hiện ở kì giữa.', ok: false },
+            { t: 'Được cấu tạo từ RNA và condensin.', ok: false }
+          ],
+          exp: 'Vùng dị nhiễm sắc có các nucleosome nằm sát nhau, hoặc không chứa gene (tâm động, đầu mút) hoặc chứa các gene bị bất hoạt.'
+        },
+        {
+          id: 'd7_6',
+          q: 'Ý nghĩa sinh học của việc NST dãn xoắn ở kì trung gian và co xoắn cực đại (700 nm) ở kì giữa lần lượt là:',
+          opts: [
+            { t: 'Đều để phân li đều về 2 cực.', ok: false },
+            { t: 'Kì trung gian để chia tế bào, kì giữa để phiên mã.', ok: false },
+            { t: 'Giúp đột biến xảy ra dễ hơn.', ok: false },
+            { t: 'Kì trung gian giúp tái bản/phiên mã thuận lợi; kì giữa giúp NST dễ di chuyển, phân li đồng đều không bị đứt gãy.', ok: true }
+          ],
+          exp: 'Dãn xoắn ở kì trung gian giúp enzyme tiếp cận DNA để tái bản và phiên mã; co xoắn cực đại ở kì giữa giúp NST gọn chắc, phân li đồng đều về 2 cực không bị đứt gãy.'
+        }
       ],
       b8: [
-        { id: 'd8_1', q: 'Theo đúng mẫu cô giảng: Cho phép lai <b>AaBb × aaBb</b> (các gene phân li độc lập). Tỉ lệ kiểu gene <b>aabb</b> ở đời con là:', opts: ['1/8.', '1/4.', '1/16.', '3/8.'], ans: 0, exp: 'Tách cặp: (Aa × aa) → 1/2 aa; (Bb × Bb) → 1/4 bb. Nhân lại: aabb = 1/2 × 1/4 = 1/8.' },
-        { id: 'd8_2', q: 'Cũng trong phép lai <b>AaBb × aaBb</b> (phân li độc lập), tỉ lệ kiểu gene <b>AaBb</b> ở đời con là:', opts: ['1/4.', '1/8.', '1/2.', '1/16.'], ans: 0, exp: 'Tách cặp: (Aa × aa) → 1/2 Aa; (Bb × Bb) → 2/4 Bb (1/2). Nhân lại: AaBb = 1/2 × 1/2 = 1/4.' },
-        { id: 'd8_3', q: 'Cơ thể có kiểu gene <b>AaBb</b> (phân li độc lập) giảm phân bình thường tạo ra số loại và tỉ lệ giao tử là:', opts: ['4 loại (AB, Ab, aB, ab), mỗi loại 1/4.', '2 loại (AB, ab), mỗi loại 1/2.', '4 loại với tỉ lệ 9:3:3:1.', '1 loại duy nhất chiếm 100%.'], ans: 0, exp: 'Có n = 2 cặp dị hợp → 2² = 4 loại giao tử ngang nhau: AB = Ab = aB = ab = 1/4.' },
-        { id: 'd8_4', q: 'Cơ thể có kiểu gene <b>AA</b> giảm phân bình thường tạo ra mấy loại giao tử và tỉ lệ bao nhiêu?', opts: ['1 loại giao tử A chiếm 100%.', '2 loại giao tử A chiếm 50%.', '4 loại giao tử chiếm 25%.', 'Không tạo giao tử.'], ans: 0, exp: 'Kiểu gene đồng hợp AA có n = 0 cặp dị hợp → 2⁰ = 1 loại giao tử duy nhất là A (100%).' },
-        { id: 'd8_5', q: 'Cơ thể có kiểu gene <b>AaBB</b> và cơ thể <b>AaBbDd</b> (các gene phân li độc lập) lần lượt tạo ra tối đa bao nhiêu loại giao tử?', opts: ['2 loại (1/2 mỗi loại) và 8 loại (1/8 mỗi loại).', '4 loại (1/4 mỗi loại) và 6 loại (1/6 mỗi loại).', '1 loại và 4 loại.', '2 loại và 4 loại.'], ans: 0, exp: 'AaBB có 1 cặp dị hợp → 2¹ = 2 loại (AB = aB = 1/2). AaBbDd có 3 cặp dị hợp → 2³ = 8 loại (mỗi loại 1/8).' },
-        { id: 'd8_6', q: 'Cơ sở tế bào học của <b>quy luật phân li</b> là:', opts: ['Sự phân li đồng đều của cặp allele trên cặp NST tương đồng trong giảm phân và tổ hợp ngẫu nhiên trong thụ tinh.', 'Các gene nằm trên cùng một NST luôn di truyền cùng nhau.', 'Sự trao đổi chéo giữa các chromatid không chị em ở kì đầu giảm phân I.', 'Sự nhân đôi không đồng đều của DNA ti thể.'], ans: 0, exp: 'Quy luật phân li do sự phân li của cặp NST tương đồng mang cặp allele về các giao tử trong giảm phân và tổ hợp ngẫu nhiên khi thụ tinh.' }
+        {
+          id: 'd8_1',
+          q: 'Cho phép lai <b>AaBbDd × AaBbdd</b> (các gene phân li độc lập). Tỉ lệ kiểu gene <b>Aabbdd</b> ở đời con là:',
+          opts: [
+            { t: '1/8.', ok: false },
+            { t: '1/32.', ok: false },
+            { t: '1/16.', ok: true },
+            { t: '3/16.', ok: false }
+          ],
+          exp: 'Tách từng cặp: (Aa × Aa → 1/2 Aa) × (Bb × Bb → 1/4 bb) × (Dd × dd → 1/2 dd) = 1/2 × 1/4 × 1/2 = 1/16.'
+        },
+        {
+          id: 'd8_2',
+          q: 'Cho phép lai <b>AaBBdd × aaBbDd</b> (phân li độc lập, trội hoàn toàn). Tỉ lệ kiểu hình trội cả 3 tính trạng (<b>A-B-D-</b>) ở đời con là:',
+          opts: [
+            { t: '1/4.', ok: true },
+            { t: '1/8.', ok: false },
+            { t: '3/8.', ok: false },
+            { t: '1/2.', ok: false }
+          ],
+          exp: 'Tách từng cặp: (Aa × aa → 1/2 A-) × (BB × Bb → 1 B-) × (dd × Dd → 1/2 D-) = 1/2 × 1 × 1/2 = 1/4.'
+        },
+        {
+          id: 'd8_3',
+          q: 'Cơ thể có kiểu gene <b>AABbDdEe</b> (các gene phân li độc lập) giảm phân bình thường tạo tối đa mấy loại giao tử và tỉ lệ mỗi loại?',
+          opts: [
+            { t: '4 loại (mỗi loại 1/4).', ok: false },
+            { t: '16 loại (mỗi loại 1/16).', ok: false },
+            { t: '6 loại (mỗi loại 1/6).', ok: false },
+            { t: '8 loại (mỗi loại 1/8).', ok: true }
+          ],
+          exp: 'AABbDdEe có n = 3 cặp gene dị hợp (Bb, Dd, Ee) → tạo tối đa 2³ = 8 loại giao tử với tỉ lệ ngang nhau bằng 1/8.'
+        },
+        {
+          id: 'd8_4',
+          q: 'Cho phép lai <b>AaBb × Aabb</b> (các gene phân li độc lập). Tỉ lệ cá thể có kiểu gene <b>đồng hợp về cả 2 cặp gene</b> ở đời con là:',
+          opts: [
+            { t: '1/8.', ok: false },
+            { t: '1/4.', ok: true },
+            { t: '1/2.', ok: false },
+            { t: '3/8.', ok: false }
+          ],
+          exp: 'Tách cặp: (Aa × Aa → 1/2 đồng hợp gồm 1/4 AA + 1/4 aa) × (Bb × bb → 1/2 đồng hợp bb) = 1/2 × 1/2 = 1/4.'
+        },
+        {
+          id: 'd8_5',
+          q: 'Cho phép lai phân tích <b>AaBbDd × aabbdd</b> (các gene phân li độc lập). Tỉ lệ kiểu gene <b>AabbDd</b> ở đời con là:',
+          opts: [
+            { t: '1/4.', ok: false },
+            { t: '1/16.', ok: false },
+            { t: '1/8.', ok: true },
+            { t: '3/8.', ok: false }
+          ],
+          exp: 'Tách cặp: (Aa × aa → 1/2 Aa) × (Bb × bb → 1/2 bb) × (Dd × dd → 1/2 Dd) = 1/2 × 1/2 × 1/2 = 1/8.'
+        },
+        {
+          id: 'd8_6',
+          q: 'Lai 2 cây đậu (PLĐL; A: cao &gt; a: thấp; B: đỏ &gt; b: trắng) thu được đời con tỉ lệ <b>3 cao, đỏ : 3 cao, trắng : 1 thấp, đỏ : 1 thấp, trắng</b>. Kiểu gene của P là:',
+          opts: [
+            { t: 'AaBb × Aabb.', ok: true },
+            { t: 'AaBb × aaBb.', ok: false },
+            { t: 'AaBb × AaBb.', ok: false },
+            { t: 'AABb × aaBb.', ok: false }
+          ],
+          exp: 'Xét riêng từng tính trạng: Cao : Thấp = (3+3) : (1+1) = 3 : 1 ⇒ Aa × Aa; Đỏ : Trắng = (3+1) : (3+1) = 1 : 1 ⇒ Bb × bb. Vậy P là AaBb × Aabb.'
+        }
       ],
       b9: [
-        { id: 'd9_1', q: 'Chiều cao cây do 2 cặp gene (A, a; B, b) tương tác cộng gộp quy định. Cây thấp nhất <b>aabb = 80 cm</b>, cứ mỗi allele trội làm cây cao thêm <b>5 cm</b>. Chiều cao cây cao nhất (<b>AABB</b>) là:', opts: ['100 cm.', '95 cm.', '90 cm.', '105 cm.'], ans: 0, exp: 'AABB có 4 allele trội → 80 + 4 × 5 = 100 cm.' },
-        { id: 'd9_2', q: 'Với dữ kiện bài trên (aabb = 80 cm, mỗi trội +5 cm), cây có kiểu gene <b>AABb</b> và cây <b>AaBb</b> có chiều cao lần lượt là:', opts: ['95 cm và 90 cm.', '90 cm và 85 cm.', '100 cm và 90 cm.', '95 cm và 85 cm.'], ans: 0, exp: 'AABb có 3 allele trội → 80 + 3×5 = 95 cm. AaBb có 2 allele trội → 80 + 2×5 = 90 cm.' },
-        { id: 'd9_3', q: '⚠️ <b>Câu chống bẫy:</b> Với quy ước aabb = 80 cm, mỗi trội +5 cm, có <b>bao nhiêu kiểu gene</b> quy định cây có chiều cao trung bình <b>90 cm</b>?', opts: ['3 kiểu gene (AaBb, AAbb, aaBB).', '1 kiểu gene duy nhất (AaBb).', '2 kiểu gene (AAbb, aaBB).', '4 kiểu gene.'], ans: 0, exp: '90 cm ứng với (90 − 80)/5 = 2 allele trội. Có 3 kiểu gene chứa đúng 2 allele trội là AaBb, AAbb và aaBB (đừng quên AAbb và aaBB!).' },
-        { id: 'd9_4', q: 'Cho phép lai <b>AaBb × AaBb</b> (tương tác cộng gộp như trên). Tỉ lệ cây có chiều cao <b>90 cm</b> ở đời con là:', opts: ['6/16 (3/8).', '4/16 (1/4).', '1/16.', '9/16.'], ans: 0, exp: 'Số tổ hợp có 2 allele trội trong 16 tổ hợp = C(4,2) = 6 (gồm 4 AaBb + 1 AAbb + 1 aaBB) → 6/16 = 3/8.' },
-        { id: 'd9_5', q: 'Cũng trong phép lai <b>AaBb × AaBb</b> trên, tỉ lệ cây <b>cao nhất (100 cm)</b> ở đời con là:', opts: ['1/16.', '1/8.', '1/4.', '4/16.'], ans: 0, exp: 'Cây cao nhất 100 cm chỉ có 1 kiểu gene AABB = 1/4 AA × 1/4 BB = 1/16.' },
-        { id: 'd9_6', q: '<b>Đổi số liệu:</b> Một loài cây có chiều cao do 2 cặp gene cộng gộp quy định, cây thấp nhất <b>aabb = 100 cm</b>, mỗi allele trội làm tăng <b>3 cm</b>. Cây cao nhất và cây <b>AaBB</b> có chiều cao lần lượt là:', opts: ['112 cm và 109 cm.', '115 cm và 109 cm.', '112 cm và 106 cm.', '109 cm và 106 cm.'], ans: 0, exp: 'Cao nhất AABB (4 trội) = 100 + 4×3 = 112 cm. Cây AaBB (3 trội) = 100 + 3×3 = 109 cm.' }
+        {
+          id: 'd9_1',
+          q: 'Khối lượng quả do 2 cặp gene tương tác cộng gộp (A, a; B, b). Quả nhẹ nhất (<b>aabb</b>) nặng <b>120 g</b>, mỗi allele trội tăng thêm <b>15 g</b>. Quả có kiểu gene <b>AaBB</b> nặng bao nhiêu?',
+          opts: [
+            { t: '135 g.', ok: false },
+            { t: '150 g.', ok: false },
+            { t: '180 g.', ok: false },
+            { t: '165 g.', ok: true }
+          ],
+          exp: 'Kiểu gene AaBB có 3 allele trội → Khối lượng quả = 120 + 3 × 15 = 165 g.'
+        },
+        {
+          id: 'd9_2',
+          q: 'Chiều cao một loài cây do 2 cặp gene cộng gộp quy định; cây thấp nhất (<b>aabb</b>) cao <b>60 cm</b>, cây cao nhất (<b>AABB</b>) cao <b>100 cm</b>. Mỗi allele trội làm cây cao thêm bao nhiêu?',
+          opts: [
+            { t: '5 cm.', ok: false },
+            { t: '10 cm.', ok: true },
+            { t: '15 cm.', ok: false },
+            { t: '20 cm.', ok: false }
+          ],
+          exp: 'Cây cao nhất AABB hơn cây thấp nhất aabb đúng 4 allele trội → mỗi allele trội tăng (100 − 60) / 4 = 10 cm.'
+        },
+        {
+          id: 'd9_3',
+          q: 'Ở loài cây trên (<b>aabb = 60 cm</b>, mỗi allele trội tăng <b>10 cm</b>), có tối đa <b>bao nhiêu kiểu gene</b> quy định cây cao <b>80 cm</b>?',
+          opts: [
+            { t: '1 kiểu gene.', ok: false },
+            { t: '2 kiểu gene.', ok: false },
+            { t: '3 kiểu gene.', ok: true },
+            { t: '4 kiểu gene.', ok: false }
+          ],
+          exp: 'Cây cao 80 cm ứng với (80 − 60)/10 = 2 allele trội → có 3 kiểu gene: AaBb, AAbb và aaBB (chú ý đừng quên AAbb và aaBB!).'
+        },
+        {
+          id: 'd9_4',
+          q: 'Cho phép lai <b>AaBb × AaBb</b> (2 cặp gene cộng gộp, thấp nhất aabb = 50 cm, mỗi trội tăng 4 cm). Ở đời con, cây cao <b>58 cm</b> chiếm tỉ lệ bao nhiêu?',
+          opts: [
+            { t: '3/8 (37,5%).', ok: true },
+            { t: '1/4 (25%).', ok: false },
+            { t: '1/16 (6,25%).', ok: false },
+            { t: '1/2 (50%).', ok: false }
+          ],
+          exp: 'Cây cao 58 cm ứng với (58 − 50)/4 = 2 allele trội → Tỉ lệ = C(4,2) / 16 = 6/16 = 3/8 (37,5%).'
+        },
+        {
+          id: 'd9_5',
+          q: 'Xét phép lai <b>AABb × Aabb</b> (2 cặp gene cộng gộp, mỗi trội tăng 10 g, thấp nhất 100 g). Đời con xuất hiện bao nhiêu mức khối lượng (kiểu hình) khác nhau?',
+          opts: [
+            { t: '5 mức.', ok: false },
+            { t: '4 mức.', ok: false },
+            { t: '2 mức.', ok: false },
+            { t: '3 mức.', ok: true }
+          ],
+          exp: 'AA × Aa cho 1 hoặc 2 allele trội A; Bb × bb cho 0 hoặc 1 allele trội B → tổng số allele trội ở đời con là 1, 2 hoặc 3 → xuất hiện 3 mức khối lượng (110 g, 120 g, 130 g).'
+        },
+        {
+          id: 'd9_6',
+          q: 'Màu da người do 3 cặp gene cộng gộp quy định (<b>AaBbDd × AaBbDd</b>, Hình 9.3 SGK tr.48). Tỉ lệ người có màu da trung bình (mang <b>3 allele trội</b>) ở đời con là:',
+          opts: [
+            { t: '15/64.', ok: false },
+            { t: '20/64 (5/16).', ok: true },
+            { t: '6/64.', ok: false },
+            { t: '1/64.', ok: false }
+          ],
+          exp: 'Với 3 cặp dị hợp tự thụ/giao phối (64 tổ hợp), tỉ lệ mang 3 allele trội = C(6,3) / 64 = 20/64 = 5/16.'
+        }
       ]
     };
 
+    let drillMcqSets = {
+      b7: DRILL_MCQS_BASE.b7.map(q => ({ ...q, opts: [...q.opts] })),
+      b8: DRILL_MCQS_BASE.b8.map(q => ({ ...q, opts: [...q.opts] })),
+      b9: DRILL_MCQS_BASE.b9.map(q => ({ ...q, opts: [...q.opts] }))
+    };
     let drillMcqUser = {}; // key: prefix + '_' + qid -> chosen index
 
+    function shuffleDrillMcq(prefix, setKey) {
+      drillMcqSets[setKey] = DRILL_MCQS_BASE[setKey].map(q => ({
+        ...q,
+        opts: shuffleArray(q.opts)
+      }));
+      DRILL_MCQS_BASE[setKey].forEach(q => {
+        delete drillMcqUser[`${prefix}_${q.id}`];
+      });
+      showToast('Đã xáo trộn đáp án & làm mới bộ câu hỏi!');
+      if (prefix === 'study') renderTopic(currentTopicId);
+      else switchDrillSection(currentDrillSection);
+    }
+
     function renderDrillMcqBlock(prefix, setKey, title) {
-      const list = DRILL_MCQS[setKey];
+      const list = drillMcqSets[setKey];
       return `
         <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
-            <h3 class="text-base font-extrabold text-emerald-700 dark:text-emerald-400">${title}</h3>
-            <span class="text-xs text-slate-500 dark:text-slate-400">Chấm điểm & hiện giải thích ngay khi chọn</span>
+            <div>
+              <h3 class="text-base font-extrabold text-emerald-700 dark:text-emerald-400">${title}</h3>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Chấm điểm & hiện giải thích ngay khi chọn</span>
+            </div>
+            <button onclick="shuffleDrillMcq('${prefix}','${setKey}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700 transition-colors">
+              🔀 Xáo trộn đáp án & Làm lại
+            </button>
           </div>
           <div class="space-y-3">
             ${list.map((q, idx) => {
               const key = `${prefix}_${q.id}`;
               const chosen = drillMcqUser[key];
               const answered = chosen !== undefined;
+              const isChosenOk = answered && q.opts[chosen] && q.opts[chosen].ok;
               return `
                 <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
                   <div class="text-xs sm:text-sm font-semibold mb-2.5 leading-relaxed">
@@ -613,16 +817,16 @@
                       const letter = ['A','B','C','D'][oi];
                       let cls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-emerald-400';
                       if (answered) {
-                        if (oi === q.ans) cls = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-semibold';
+                        if (opt.ok) cls = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-semibold';
                         else if (oi === chosen) cls = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-200';
                       }
                       return `<button onclick="answerDrillMcq('${prefix}','${setKey}','${q.id}',${oi})" class="text-left p-2.5 rounded-xl border text-xs transition-all flex items-start gap-2 ${cls}">
-                        <span class="font-bold shrink-0">${letter}.</span><span>${opt}</span>
+                        <span class="font-bold shrink-0">${letter}.</span><span>${opt.t}</span>
                       </button>`;
                     }).join('')}
                   </div>
-                  ${answered ? `<div class="mt-2.5 p-2.5 rounded-xl text-xs ${chosen === q.ans ? 'bg-emerald-100/70 dark:bg-emerald-900/30 text-emerald-900 dark:text-emerald-200' : 'bg-rose-100/70 dark:bg-rose-900/30 text-rose-900 dark:text-rose-200'}">
-                    <b>${chosen === q.ans ? '✓ Chính xác!' : '✗ Chưa đúng.'}</b> ${q.exp}
+                  ${answered ? `<div class="mt-2.5 p-2.5 rounded-xl text-xs ${isChosenOk ? 'bg-emerald-100/70 dark:bg-emerald-900/30 text-emerald-900 dark:text-emerald-200' : 'bg-rose-100/70 dark:bg-rose-900/30 text-rose-900 dark:text-rose-200'}">
+                    <b>${isChosenOk ? '✓ Chính xác!' : '✗ Chưa đúng.'}</b> ${q.exp}
                   </div>` : ''}
                 </div>
               `;
@@ -638,7 +842,7 @@
       else switchDrillSection(currentDrillSection);
     }
 
-    // ==================== BÀI 8: CÔNG CỤ TÁCH CẶP LAI MENDEL TỰ ĐỘNG ====================
+    // ==================== BÀI 8: MÁY SINH BÀI TẬP TÁCH CẶP LAI NGẪU NHIÊN ====================
     const MENDEL_P_OPTS = ['AABB', 'AABb', 'AAbb', 'AaBB', 'AaBb', 'Aabb', 'aaBB', 'aaBb', 'aabb'];
     function getMonoRatio(p1, p2, target) {
       const g1 = [p1[0], p1[1]];
@@ -646,211 +850,185 @@
       let match = 0;
       for (const a of g1) {
         for (const b of g2) {
-          const comb = [a, b].sort().join(''); // 'AA', 'Aa', 'aa' (uppercase < lowercase in ASCII)
+          const comb = [a, b].sort().join('');
           if (comb === target) match++;
         }
       }
-      return match; // out of 4
+      return match;
     }
     function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
 
-    function renderMendelSplitTool(prefix) {
+    let randMendelState = null;
+    function generateRandomMendel() {
+      const p1 = MENDEL_P_OPTS[Math.floor(Math.random() * MENDEL_P_OPTS.length)];
+      const p2 = MENDEL_P_OPTS[Math.floor(Math.random() * MENDEL_P_OPTS.length)];
+      // Tìm các kiểu gene con có thể xuất hiện
+      const validTargets = MENDEL_P_OPTS.filter(t => getMonoRatio(p1.slice(0,2), p2.slice(0,2), t.slice(0,2)) * getMonoRatio(p1.slice(2,4), p2.slice(2,4), t.slice(2,4)) > 0);
+      const target = validTargets[Math.floor(Math.random() * validTargets.length)];
+      const numA = getMonoRatio(p1.slice(0,2), p2.slice(0,2), target.slice(0,2));
+      const numB = getMonoRatio(p1.slice(2,4), p2.slice(2,4), target.slice(2,4));
+      const prodNum = numA * numB;
+      const g = gcd(prodNum, 16);
+      const ansFrac = `${prodNum/g}/${16/g}`;
+      const fA = `${numA/gcd(numA,4)}/${4/gcd(numA,4)}`;
+      const fB = `${numB/gcd(numB,4)}/${4/gcd(numB,4)}`;
+      randMendelState = { p1, p2, target, ansFrac, fA, fB, prodNum };
+      const box = document.getElementById('randMendelBox');
+      if (box) box.innerHTML = renderRandomMendelInner();
+    }
+
+    function renderRandomMendelInner() {
+      if (!randMendelState) generateRandomMendel();
+      const s = randMendelState;
       return `
-        <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+        <div class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 mb-3">
+          Đề bài: Cho phép lai <span class="font-mono font-bold text-emerald-700 dark:text-emerald-400">${s.p1} × ${s.p2}</span> (các gene phân li độc lập). Tỉ lệ kiểu gene <span class="font-mono font-bold text-blue-600 dark:text-blue-400">${s.target}</span> ở đời con là bao nhiêu?
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="randMendelInput" type="text" placeholder="Nhập phân số (VD: 1/8)" class="w-44 px-3 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <button onclick="checkRandomMendel()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Kiểm tra</button>
+        </div>
+        <div id="randMendelFeedback" class="hidden mt-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-xs"></div>
+      `;
+    }
+
+    function checkRandomMendel() {
+      const s = randMendelState;
+      const raw = (document.getElementById('randMendelInput').value || '').trim().replace(/\s+/g, '');
+      const fb = document.getElementById('randMendelFeedback');
+      fb.classList.remove('hidden');
+      let isOk = false;
+      if (raw === s.ansFrac || raw === `${s.prodNum}/16`) isOk = true;
+      else if (raw.includes('/')) {
+        const [n, d] = raw.split('/').map(Number);
+        if (d && Math.abs(n/d - s.prodNum/16) < 1e-6) isOk = true;
+      } else if (!isNaN(parseFloat(raw.replace(',','.')))) {
+        const v = parseFloat(raw.replace(',','.'));
+        if (Math.abs(v - s.prodNum/16) < 1e-3 || Math.abs(v - (s.prodNum/16)*100) < 0.1) isOk = true;
+      }
+      fb.innerHTML = `
+        <div class="font-bold mb-1 ${isOk ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${isOk ? '✓ Chính xác tuyệt đối!' : '✗ Chưa đúng. Đáp án đúng là ' + s.ansFrac}</div>
+        <div>Tách cặp: (${s.p1.slice(0,2)} × ${s.p2.slice(0,2)} → <b>${s.fA}</b> ${s.target.slice(0,2)}) × (${s.p1.slice(2,4)} × ${s.p2.slice(2,4)} → <b>${s.fB}</b> ${s.target.slice(2,4)}) = <b>${s.ansFrac}</b> (${((s.prodNum/16)*100).toFixed(2).replace(/\.00$/,'')}%).</div>
+      `;
+    }
+
+    function renderRandomMendelCard() {
+      if (!randMendelState) {
+        const p1 = 'AaBb', p2 = 'Aabb', target = 'Aabb';
+        randMendelState = { p1, p2, target, ansFrac: '1/4', fA: '1/2', fB: '1/2', prodNum: 4 };
+      }
+      return `
+        <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h3 class="text-sm sm:text-base font-bold text-emerald-800 dark:text-emerald-300">Công cụ Tách cặp lai Mendel tự động</h3>
-            <div class="flex gap-1.5">
-              <button onclick="setMendelPreset('${prefix}','AaBb','aaBb','aabb')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-emerald-300 dark:border-emerald-700 hover:bg-emerald-100">Mẫu 1: aabb</button>
-              <button onclick="setMendelPreset('${prefix}','AaBb','aaBb','AaBb')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-emerald-300 dark:border-emerald-700 hover:bg-emerald-100">Mẫu 2: AaBb</button>
-            </div>
+            <h3 class="text-sm sm:text-base font-bold text-emerald-800 dark:text-emerald-300">🎲 Máy sinh bài tập Tách cặp lai ngẫu nhiên</h3>
+            <button onclick="generateRandomMendel()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors">🎲 Tạo bài tách cặp lai ngẫu nhiên</button>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Kiểu gene Bố (P1)</label>
-              <select id="${prefix}_mP1" onchange="updateMendelTool('${prefix}')" class="w-full px-3 py-2 rounded-xl text-sm font-mono font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
-                ${MENDEL_P_OPTS.map(o => `<option value="${o}" ${o==='AaBb'?'selected':''}>${o}</option>`).join('')}
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Kiểu gene Mẹ (P2)</label>
-              <select id="${prefix}_mP2" onchange="updateMendelTool('${prefix}')" class="w-full px-3 py-2 rounded-xl text-sm font-mono font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
-                ${MENDEL_P_OPTS.map(o => `<option value="${o}" ${o==='aaBb'?'selected':''}>${o}</option>`).join('')}
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Kiểu gene con cần tìm</label>
-              <select id="${prefix}_mTarget" onchange="updateMendelTool('${prefix}')" class="w-full px-3 py-2 rounded-xl text-sm font-mono font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
-                ${MENDEL_P_OPTS.map(o => `<option value="${o}" ${o==='aabb'?'selected':''}>${o}</option>`).join('')}
-              </select>
-            </div>
-          </div>
-          <div id="${prefix}_mResult" class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-xs sm:text-sm space-y-1">
-            <!-- Filled by updateMendelTool -->
-          </div>
+          <div id="randMendelBox">${renderRandomMendelInner()}</div>
         </div>
       `;
     }
 
-    function setMendelPreset(prefix, p1, p2, target) {
-      document.getElementById(`${prefix}_mP1`).value = p1;
-      document.getElementById(`${prefix}_mP2`).value = p2;
-      document.getElementById(`${prefix}_mTarget`).value = target;
-      updateMendelTool(prefix);
-    }
-
-    function updateMendelTool(prefix) {
-      const p1El = document.getElementById(`${prefix}_mP1`);
-      if (!p1El) return;
-      const p1 = p1El.value;
-      const p2 = document.getElementById(`${prefix}_mP2`).value;
-      const target = document.getElementById(`${prefix}_mTarget`).value;
-      const a1 = p1.slice(0,2), b1 = p1.slice(2,4);
-      const a2 = p2.slice(0,2), b2 = p2.slice(2,4);
-      const tA = target.slice(0,2), tB = target.slice(2,4);
-
-      const numA = getMonoRatio(a1, a2, tA);
-      const numB = getMonoRatio(b1, b2, tB);
-      const prodNum = numA * numB;
-      const prodDen = 16;
-      const g = gcd(prodNum, prodDen);
-      const simp = prodNum === 0 ? '0 (0%)' : `${prodNum/g}/${prodDen/g} (${((prodNum/prodDen)*100).toFixed(2).replace(/\.00$/,'')}%)`;
-
-      const fA = numA === 0 ? '0' : `${numA/gcd(numA,4)}/${4/gcd(numA,4)}`;
-      const fB = numB === 0 ? '0' : `${numB/gcd(numB,4)}/${4/gcd(numB,4)}`;
-
-      document.getElementById(`${prefix}_mResult`).innerHTML = `
-        <div>• <b>Tách cặp 1 (${a1} × ${a2}):</b> Tỉ lệ <b>${tA}</b> = <span class="font-mono font-bold text-blue-600 dark:text-blue-400">${fA}</span></div>
-        <div>• <b>Tách cặp 2 (${b1} × ${b2}):</b> Tỉ lệ <b>${tB}</b> = <span class="font-mono font-bold text-blue-600 dark:text-blue-400">${fB}</span></div>
-        <div class="pt-1 border-t border-slate-100 dark:border-slate-800">⇒ <b>Tỉ lệ ${target}</b> = ${fA} × ${fB} = <span class="font-mono text-base font-extrabold text-emerald-600 dark:text-emerald-400">${simp}</span></div>
-      `;
-    }
-
-    // ==================== BÀI 10: 3 TÌNH HUỐNG TỰ LUẬN LIÊN KẾT NST X ====================
-    const X_CASES = [
+    // ==================== BÀI 10: 3 TÌNH HUỐNG BIẾN THỂ MỚI VỀ BỆNH TRÊN NST X ====================
+    const X_CASES_NEW = [
       {
-        id: 'x1', title: 'Dạng 1: Mẹ bình thường không mang gene bệnh × Bố bị bệnh mù màu',
-        desc: 'Quy ước: X<sup>A</sup> bình thường, X<sup>a</sup> bị bệnh mù màu. Xác định kiểu gene bố mẹ và tỉ lệ đời con.',
-        qP: { label: 'Kiểu gene P:', opts: ['X^A X^A × X^a Y', 'X^A X^a × X^a Y', 'X^a X^a × X^A Y'], ans: 0 },
-        qG: { label: 'Giao tử G_P:', opts: ['(1 X^A) × (1/2 X^a, 1/2 Y)', '(1/2 X^A, 1/2 X^a) × (1/2 X^a, 1/2 Y)', '(1 X^a) × (1/2 X^A, 1/2 Y)'], ans: 0 },
-        qProb: { label: 'Tỉ lệ con bị bệnh ở F1:', opts: ['0% (100% con bình thường)', '25% (1/4)', '50% (1/2)'], ans: 0 },
-        sol: '<b>Lời giải chuẩn:</b><br>P: X<sup>A</sup>X<sup>A</sup> × X<sup>a</sup>Y<br>G<sub>P</sub>: X<sup>A</sup> &nbsp;&nbsp;&nbsp; × &nbsp;&nbsp;&nbsp; 1/2 X<sup>a</sup>, 1/2 Y<br>F<sub>1</sub>: 1/2 X<sup>A</sup>X<sup>a</sup> (con gái bình thường mang gene bệnh) : 1/2 X<sup>A</sup>Y (con trai bình thường).<br>⇒ <b>100% con sinh ra đều bình thường</b> (0% bị bệnh).'
+        id: 'xn1',
+        title: 'Tình huống 1 (Suy luận từ thế hệ trước): Mẹ bình thường có bố bị mù màu × Bố bình thường',
+        desc: 'Ở người, bệnh mù màu do allele lặn (a) trên vùng không tương đồng của NST X quy định. Một người phụ nữ nhìn màu bình thường nhưng có bố bị mù màu kết hôn với người đàn ông bình thường. Tính xác suất sinh con trai bị bệnh.',
+        sol: `<b>Sơ đồ lai & Lời giải chuẩn:</b><br>
+        • Người phụ nữ bình thường nhưng có bố bị mù màu (X<sup>a</sup>Y) → chắc chắn nhận <b>X<sup>a</sup> từ bố</b> ⇒ Kiểu gene của mẹ là <b>X<sup>A</sup>X<sup>a</sup></b>; bố bình thường là <b>X<sup>A</sup>Y</b>.<br>
+        • P: X<sup>A</sup>X<sup>a</sup> × X<sup>A</sup>Y<br>
+        • G<sub>P</sub>: (1/2 X<sup>A</sup>, 1/2 X<sup>a</sup>) × (1/2 X<sup>A</sup>, 1/2 Y)<br>
+        • F<sub>1</sub>: 1/4 X<sup>A</sup>X<sup>A</sup> (gái BT) : 1/4 X<sup>A</sup>X<sup>a</sup> (gái BT) : 1/4 X<sup>A</sup>Y (trai BT) : <b>1/4 X<sup>a</sup>Y (trai bệnh)</b>.<br>
+        • ⚠️ <b>Lưu ý tránh bẫy xác suất:</b><br>
+        &nbsp;&nbsp;- Xác suất sinh con trai bị bệnh <i>trên tổng số con</i> = <b>1/4 (25%)</b>.<br>
+        &nbsp;&nbsp;- Nếu đề cho <i>"biết chắc đứa bé là con trai"</i>, xác suất bị bệnh = <b>1/2 (50%)</b>.`
       },
       {
-        id: 'x2', title: 'Dạng 2: Mẹ bình thường mang gene bệnh × Bố bị bệnh máu khó đông',
-        desc: 'Người phụ nữ bình thường mang gene bệnh (dị hợp) kết hôn với người đàn ông bị máu khó đông.',
-        qP: { label: 'Kiểu gene P:', opts: ['X^A X^a × X^a Y', 'X^A X^A × X^a Y', 'X^A X^a × X^A Y'], ans: 0 },
-        qG: { label: 'Giao tử G_P:', opts: ['(1/2 X^A, 1/2 X^a) × (1/2 X^a, 1/2 Y)', '(1 X^A) × (1/2 X^a, 1/2 Y)', '(1/2 X^A, 1/2 X^a) × (1 X^a)'], ans: 0 },
-        qProb: { label: 'Xác suất con gái bị bệnh & con trai bị bệnh (trên tổng số con):', opts: ['Gái bệnh 25% (1/4) và Trai bệnh 25% (1/4)', 'Gái bệnh 0% và Trai bệnh 50%', 'Gái bệnh 50% và Trai bệnh 50%'], ans: 0 },
-        sol: '<b>Lời giải chuẩn:</b><br>P: X<sup>A</sup>X<sup>a</sup> × X<sup>a</sup>Y<br>G<sub>P</sub>: (1/2 X<sup>A</sup>, 1/2 X<sup>a</sup>) × (1/2 X<sup>a</sup>, 1/2 Y)<br>F<sub>1</sub>: 1/4 X<sup>A</sup>X<sup>a</sup> (gái BT) : <b>1/4 X<sup>a</sup>X<sup>a</sup> (gái bệnh)</b> : 1/4 X<sup>A</sup>Y (trai BT) : <b>1/4 X<sup>a</sup>Y (trai bệnh)</b>.<br>⇒ Xác suất sinh con gái bị bệnh = <b>1/4 (25%)</b>; con trai bị bệnh = <b>1/4 (25%)</b>.'
+        id: 'xn2',
+        title: 'Tình huống 2 (Di truyền chéo): Mẹ bị máu khó đông (X^a X^a) × Bố bình thường (X^A Y)',
+        desc: 'Một người phụ nữ bị bệnh máu khó đông (X<sup>a</sup>X<sup>a</sup>) kết hôn với một người đàn ông bình thường (X<sup>A</sup>Y). Xác định tỉ lệ kiểu hình ở con gái và con trai.',
+        sol: `<b>Sơ đồ lai & Lời giải chuẩn:</b><br>
+        • P: X<sup>a</sup>X<sup>a</sup> × X<sup>A</sup>Y<br>
+        • G<sub>P</sub>: (1 X<sup>a</sup>) × (1/2 X<sup>A</sup>, 1/2 Y)<br>
+        • F<sub>1</sub>: 1/2 X<sup>A</sup>X<sup>a</sup> (con gái bình thường mang gene bệnh) : 1/2 X<sup>a</sup>Y (con trai bị bệnh).<br>
+        • <b>Kết luận (Di truyền chéo):</b> <b>100% con gái bình thường</b> (nhưng đều mang gene bệnh từ mẹ) và <b>100% con trai bị bệnh</b> (nhận X<sup>a</sup> từ mẹ).`
       },
       {
-        id: 'x3', title: 'Dạng 3 (Suy luận ngược): Bố mẹ bình thường nhưng sinh con trai bị mù màu',
-        desc: 'Bố và mẹ đều nhìn màu bình thường nhưng sinh ra đứa con trai đầu lòng bị bệnh mù màu.',
-        qP: { label: 'Suy luận kiểu gene P:', opts: ['Mẹ X^A X^a × Bố X^A Y', 'Mẹ X^A X^A × Bố X^A Y', 'Mẹ X^a X^a × Bố X^A Y'], ans: 0 },
-        qG: { label: 'Xác suất sinh con trai bị bệnh (trên tổng số con):', opts: ['1/4 (25%)', '1/2 (50%)', '1/8 (12,5%)'], ans: 0 },
-        qProb: { label: 'Nếu biết chắc là con trai, xác suất đứa bé bị bệnh là:', opts: ['1/2 (50%)', '1/4 (25%)', '100%'], ans: 0 },
-        sol: '<b>Lời giải chuẩn:</b><br>• Con trai bị bệnh (X<sup>a</sup>Y) nhận Y từ bố và nhận <b>X<sup>a</sup> từ mẹ</b>. Do bố mẹ đều bình thường nên kiểu gene là: <b>Mẹ X<sup>A</sup>X<sup>a</sup> × Bố X<sup>A</sup>Y</b>.<br>• Sơ đồ lai: F<sub>1</sub>: 1/4 X<sup>A</sup>X<sup>A</sup> (gái BT) : 1/4 X<sup>A</sup>X<sup>a</sup> (gái BT) : 1/4 X<sup>A</sup>Y (trai BT) : <b>1/4 X<sup>a</sup>Y (trai bệnh)</b>.<br>• ⚠️ <b>Phân biệt 2 câu hỏi dễ nhầm:</b><br>&nbsp;&nbsp;- Xác suất sinh con trai bị bệnh <i>trên tổng số con</i> = <b>1/4 (25%)</b>.<br>&nbsp;&nbsp;- Xác suất bị bệnh <i>nếu biết chắc là con trai</i> (chỉ xét trong 2 tổ hợp con trai X<sup>A</sup>Y, X<sup>a</sup>Y) = <b>1/2 (50%)</b>.'
+        id: 'xn3',
+        title: 'Tình huống 3 (Bài toán ngược từ con): Hai vợ chồng bình thường sinh con trai đầu lòng bị mù màu',
+        desc: 'Hai vợ chồng đều nhìn màu bình thường nhưng sinh đứa con trai đầu lòng bị bệnh mù màu. Xác định kiểu gene bố mẹ và tính xác suất sinh đứa con thứ hai là con gái bình thường.',
+        sol: `<b>Sơ đồ lai & Lời giải chuẩn:</b><br>
+        • Con trai đầu lòng bị bệnh (X<sup>a</sup>Y) nhận Y từ bố và nhận <b>X<sup>a</sup> từ mẹ</b>. Vì bố mẹ đều bình thường nên kiểu gene là: <b>Mẹ X<sup>A</sup>X<sup>a</sup> × Bố X<sup>A</sup>Y</b>.<br>
+        • P: X<sup>A</sup>X<sup>a</sup> × X<sup>A</sup>Y → F<sub>1</sub>: 1/4 X<sup>A</sup>X<sup>A</sup> : 1/4 X<sup>A</sup>X<sup>a</sup> : 1/4 X<sup>A</sup>Y : 1/4 X<sup>a</sup>Y.<br>
+        • Cả 2 tổ hợp con gái (1/4 X<sup>A</sup>X<sup>A</sup> + 1/4 X<sup>A</sup>X<sup>a</sup>) đều bình thường ⇒ Xác suất sinh đứa con thứ hai là <b>con gái bình thường = 2/4 = 1/2 (50%)</b>.<br>
+        • ⚠️ <b>Lưu ý:</b> Xác suất sinh mỗi người con là độc lập với lần sinh trước.`
       }
     ];
 
-    function renderXLinkedPractice(prefix) {
+    function renderXLinkedNewDrill() {
       return `
-        <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 space-y-4">
-          <h3 class="text-base font-extrabold text-emerald-700 dark:text-emerald-400">Luyện tập 3 dạng Tự luận Bệnh trên NST X (Đúng mẫu cô giảng)</h3>
-          ${X_CASES.map(c => `
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+            <b>🎯 Luyện thực chiến Bài 10:</b> 3 tình huống biến thể mới (không trùng với đề thi thử). Hãy tự nháp lời giải vào ô bên dưới rồi bấm xem sơ đồ lai chuẩn để đối chiếu!
+          </div>
+          ${X_CASES_NEW.map(c => `
             <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-3">
               <div>
                 <div class="text-sm font-bold text-slate-900 dark:text-white">${c.title}</div>
-                <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">${c.desc}</p>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${c.desc}</p>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                <div>
-                  <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">${c.qP.label}</label>
-                  <select id="${prefix}_${c.id}_p" class="w-full p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600">
-                    <option value="-1">-- Chọn đáp án --</option>
-                    ${c.qP.opts.map((o,i) => `<option value="${i}">${o}</option>`).join('')}
-                  </select>
-                </div>
-                <div>
-                  <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">${c.qG.label}</label>
-                  <select id="${prefix}_${c.id}_g" class="w-full p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600">
-                    <option value="-1">-- Chọn đáp án --</option>
-                    ${c.qG.opts.map((o,i) => `<option value="${i}">${o}</option>`).join('')}
-                  </select>
-                </div>
-                <div>
-                  <label class="block font-semibold mb-1 text-slate-700 dark:text-slate-300">${c.qProb.label}</label>
-                  <select id="${prefix}_${c.id}_pr" class="w-full p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600">
-                    <option value="-1">-- Chọn đáp án --</option>
-                    ${c.qProb.opts.map((o,i) => `<option value="${i}">${o}</option>`).join('')}
-                  </select>
-                </div>
-              </div>
-              <button onclick="checkXCase('${prefix}','${c.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">Kiểm tra & Xem lời giải chuẩn</button>
-              <div id="${prefix}_${c.id}_res" class="hidden p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-xs leading-relaxed"></div>
+              <textarea rows="3" placeholder="Tự viết nhanh kiểu gene P, sơ đồ lai và kết luận xác suất của bạn tại đây..." class="w-full p-3 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+              <button onclick="document.getElementById('sol_${c.id}').classList.toggle('hidden')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">Xem / Ẩn sơ đồ lai chuẩn & lưu ý bẫy</button>
+              <div id="sol_${c.id}" class="hidden p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-xs sm:text-sm leading-relaxed">${c.sol}</div>
             </div>
           `).join('')}
         </div>
       `;
     }
 
-    function checkXCase(prefix, cid) {
-      const c = X_CASES.find(x => x.id === cid);
-      const vp = parseInt(document.getElementById(`${prefix}_${cid}_p`).value, 10);
-      const vg = parseInt(document.getElementById(`${prefix}_${cid}_g`).value, 10);
-      const vpr = parseInt(document.getElementById(`${prefix}_${cid}_pr`).value, 10);
-      let ok = 0;
-      if (vp === c.qP.ans) ok++;
-      if (vg === c.qG.ans) ok++;
-      if (vpr === c.qProb.ans) ok++;
-      const box = document.getElementById(`${prefix}_${cid}_res`);
-      box.classList.remove('hidden');
-      box.innerHTML = `<div class="font-bold mb-2 ${ok === 3 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">Kết quả: Bạn chọn đúng ${ok}/3 ý.</div>${c.sol}`;
-    }
-
-    // ==================== BÀI 11: 3 CÂU ĐÚNG/SAI HOÁN VỊ GENE ====================
+    // ==================== BÀI 11: 3 BỘ ĐÚNG/SAI HOÁN VỊ GENE MỚI HOÀN TOÀN ====================
     const HVG_TF_SETS = [
       {
-        id: 'h1', title: 'Bộ 1: Lai phân tích dị hợp tử đều (f = 40%)',
-        stem: 'Xét phép lai phân tích <span class="frac"><span>AB</span><span>ab</span></span> × <span class="frac"><span>ab</span><span>ab</span></span> với tần số hoán vị gene <b>f = 0,4</b> (40%). Mỗi nhận định sau là Đúng hay Sai?',
+        id: 'h1', title: 'Bộ 1 (Bẫy dị hợp tử chéo): Ab/aB × ab/ab với f = 20%',
+        stem: 'Xét phép lai phân tích <span class="frac"><span>Ab</span><span>aB</span></span> × <span class="frac"><span>ab</span><span>ab</span></span> với tần số hoán vị gene <b>f = 20% (0,2)</b>. Mỗi nhận định sau là Đúng hay Sai?',
         items: [
-          { k: 'a', t: 'Cơ thể <span class="frac"><span>AB</span><span>ab</span></span> tạo ra giao tử liên kết <span class="gene-ul">AB</span> = <span class="gene-ul">ab</span> = 0,3 (30%).', ans: true },
-          { k: 'b', t: 'Cơ thể <span class="frac"><span>AB</span><span>ab</span></span> tạo ra giao tử hoán vị <span class="gene-ul">Ab</span> = <span class="gene-ul">aB</span> = 0,2 (20%).', ans: true },
-          { k: 'c', t: 'Ở ruồi giấm, hoán vị gene chỉ xảy ra ở con cái; và ở mọi loài sinh vật khác hoán vị gene cũng chỉ xảy ra ở giới cái.', ans: false },
-          { k: 'd', t: 'Ở đời con phép lai trên, kiểu gene <span class="frac"><span>Ab</span><span>ab</span></span> chiếm tỉ lệ 20%.', ans: true }
+          { k: 'a', t: 'Giao tử liên kết của cơ thể <span class="frac"><span>Ab</span><span>aB</span></span> là <span class="gene-ul">Ab</span> = <span class="gene-ul">aB</span> = 40%.', ans: true },
+          { k: 'b', t: 'Giao tử hoán vị của cơ thể <span class="frac"><span>Ab</span><span>aB</span></span> là <span class="gene-ul">AB</span> = <span class="gene-ul">ab</span> = 20%.', ans: false },
+          { k: 'c', t: 'Ở đời con, tỉ lệ kiểu gene đồng hợp lặn <span class="frac"><span>ab</span><span>ab</span></span> chiếm 10%.', ans: true },
+          { k: 'd', t: 'Kiểu hình mang 1 tính trạng trội (A-bb và aaB-) chiếm tổng cộng 80% ở đời con.', ans: true }
         ],
-        exp: 'a) Đúng: (1-0,4)/2 = 0,3. b) Đúng: 0,4/2 = 0,2. c) Sai: ở ruồi giấm chỉ xảy ra ở cái, nhưng nhiều loài khác xảy ra ở cả 2 giới (hoặc ở tằm chỉ xảy ra ở đực). d) Đúng: 0,2 × 1 = 0,2.'
+        exp: 'a) Đúng: (1 − 0,2)/2 = 0,4 (40%). b) Sai: giao tử hoán vị = f/2 = 0,2/2 = 10%. c) Đúng: 0,1 ab × 1 ab = 10%. d) Đúng: 40% Ab/ab + 40% aB/ab = 80%.'
       },
       {
-        id: 'h2', title: 'Bộ 2: Lai phân tích dị hợp tử đều (f = 20%)',
-        stem: 'Xét phép lai phân tích <span class="frac"><span>AB</span><span>ab</span></span> × <span class="frac"><span>ab</span><span>ab</span></span> với tần số hoán vị gene <b>f = 0,2</b> (20%). Mỗi nhận định sau là Đúng hay Sai?',
+        id: 'h2', title: 'Bộ 2 (Bài toán ngược tìm f từ số liệu thực nghiệm)',
+        stem: 'Lai phân tích ruồi giấm cái dị hợp 2 cặp gene với ruồi đực đồng hợp lặn <span class="frac"><span>bv</span><span>bv</span></span> thu được đời con: <b>400 thân xám, cánh dài : 400 thân đen, cánh cụt : 100 thân xám, cánh cụt : 100 thân đen, cánh dài</b>. Mỗi nhận định sau là Đúng hay Sai?',
         items: [
-          { k: 'a', t: 'Tỉ lệ mỗi loại giao tử liên kết (<span class="gene-ul">AB</span>, <span class="gene-ul">ab</span>) là 0,4 (40%).', ans: true },
-          { k: 'b', t: 'Tỉ lệ mỗi loại giao tử hoán vị (<span class="gene-ul">Ab</span>, <span class="gene-ul">aB</span>) là 0,1 (10%).', ans: true },
-          { k: 'c', t: 'Ở đời con, tổng tỉ lệ các kiểu hình giống bố mẹ chiếm 80%.', ans: true },
-          { k: 'd', t: 'Ở đời con, tổng tỉ lệ các kiểu hình tái tổ hợp chiếm 40%.', ans: false }
+          { k: 'a', t: 'Hai cặp gene quy định màu thân và kích thước cánh phân li độc lập.', ans: false },
+          { k: 'b', t: 'Ruồi cái đem lai có kiểu gene dị hợp tử đều <span class="frac"><span>BV</span><span>bv</span></span>.', ans: true },
+          { k: 'c', t: 'Tần số hoán vị gene ở phép lai này là f = 20%.', ans: true },
+          { k: 'd', t: 'Trong giảm phân của ruồi cái, có 40% số tế bào sinh trứng xảy ra trao đổi chéo giữa hai gene B và V.', ans: true }
         ],
-        exp: 'a) Đúng: (1-0,2)/2 = 0,4. b) Đúng: 0,2/2 = 0,1. c) Đúng: 40% + 40% = 80%. d) Sai: tái tổ hợp = 10% + 10% = 20% (= f).'
+        exp: 'a) Sai: tỉ lệ 4:4:1:1 khác 1:1:1:1 nên là liên kết không hoàn toàn (HVG). b) Đúng: nhóm kiểu hình chiếm tỉ lệ lớn (400:400) là xám-dài và đen-cụt → giao tử liên kết BV, bv → KG BV/bv. c) Đúng: f = (100+100)/1000 = 20%. d) Đúng: tỉ lệ tế bào xảy ra trao đổi chéo = 2 × f = 40%.'
       },
       {
-        id: 'h3', title: 'Bộ 3 (Chống bẫy): Dị hợp tử chéo (f = 30%)',
-        stem: 'Xét phép lai phân tích <span class="frac"><span>Ab</span><span>aB</span></span> × <span class="frac"><span>ab</span><span>ab</span></span> với tần số hoán vị gene <b>f = 0,3</b> (30%). Mỗi nhận định sau là Đúng hay Sai?',
+        id: 'h3', title: 'Bộ 3 (Lai hai bên dị hợp ở ruồi giấm — HVG 1 bên)',
+        stem: 'Xét phép lai ở ruồi giấm: <b>♀ <span class="frac"><span>AB</span><span>ab</span></span> × ♂ <span class="frac"><span>AB</span><span>ab</span></span></b>, biết hoán vị gene xảy ra ở ruồi cái với tần số <b>f = 30%</b>, ruồi đực liên kết hoàn toàn. Mỗi nhận định sau là Đúng hay Sai?',
         items: [
-          { k: 'a', t: 'Cơ sở tế bào học của hoán vị gene là trao đổi chéo giữa 2 chromatid khác nguồn gốc (không chị em) ở kì đầu giảm phân I.', ans: true },
-          { k: 'b', t: 'Giao tử liên kết của cơ thể <span class="frac"><span>Ab</span><span>aB</span></span> là <span class="gene-ul">Ab</span> = <span class="gene-ul">aB</span> = 0,35 (35%).', ans: true },
-          { k: 'c', t: 'Giao tử hoán vị của cơ thể <span class="frac"><span>Ab</span><span>aB</span></span> là <span class="gene-ul">AB</span> = <span class="gene-ul">ab</span> = 0,15 (15%).', ans: true },
-          { k: 'd', t: 'Ở đời con, kiểu gene đồng hợp lặn <span class="frac"><span>ab</span><span>ab</span></span> chiếm tỉ lệ 35%.', ans: false }
+          { k: 'a', t: 'Ruồi đực chỉ tạo 2 loại giao tử là <span class="gene-ul">AB</span> = <span class="gene-ul">ab</span> = 0,5.', ans: true },
+          { k: 'b', t: 'Ruồi cái tạo 4 loại giao tử với tỉ lệ <span class="gene-ul">AB</span> = <span class="gene-ul">ab</span> = 0,35 và <span class="gene-ul">Ab</span> = <span class="gene-ul">aB</span> = 0,15.', ans: true },
+          { k: 'c', t: 'Đời con có kiểu hình lặn cả 2 tính trạng (<span class="frac"><span>ab</span><span>ab</span></span>) chiếm 17,5%.', ans: true },
+          { k: 'd', t: 'Đời con có kiểu hình trội cả 2 tính trạng (A-B-) chiếm 50%.', ans: false }
         ],
-        exp: 'a) Đúng. b) Đúng: với dị hợp chéo Ab/aB thì Ab, aB là giao tử liên kết = (1-0,3)/2 = 0,35. c) Đúng: AB, ab là giao tử hoán vị = 0,3/2 = 0,15. d) Sai: ab/ab = 0,15 × 1 = 15%.'
+        exp: 'a) Đúng: ruồi đực không có HVG nên chỉ cho 0,5 AB và 0,5 ab. b) Đúng: (1-0,3)/2 = 0,35; 0,3/2 = 0,15. c) Đúng: ab/ab = 0,35 × 0,5 = 0,175 (17,5%). d) Sai: A-B- = 0,5 + tỉ lệ (ab/ab) = 0,5 + 0,175 = 67,5%.'
       }
     ];
 
-    let hvgTfUser = {}; // prefix_hid -> { a: true/false, ..., checked: bool }
+    let hvgTfUser = {};
 
     function renderHvgTfPractice(prefix) {
       return `
-        <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 space-y-4">
-          <h3 class="text-base font-extrabold text-emerald-700 dark:text-emerald-400">Luyện tập 3 câu Đúng / Sai Hoán vị gene (Chuẩn thang điểm 0,1 – 0,25 – 0,5 – 1,0)</h3>
+        <div class="space-y-4">
+          <h3 class="text-base font-extrabold text-emerald-700 dark:text-emerald-400">Luyện tập 3 bộ Đúng / Sai Hoán vị gene mới (Chuẩn thang điểm 0,1 – 0,25 – 0,5 – 1,0)</h3>
           ${HVG_TF_SETS.map(q => {
             const st = hvgTfUser[`${prefix}_${q.id}`] || {};
             const checked = !!st.checked;
@@ -880,7 +1058,7 @@
                   }).join('')}
                 </div>
                 <div class="flex items-center justify-between flex-wrap gap-2">
-                  <button onclick="checkHvgTf('${prefix}','${q.id}')" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Chấm điểm câu này</button>
+                  <button onclick="checkHvgTf('${prefix}','${q.id}')" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Chấm điểm bộ này</button>
                   ${checked ? `<span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">Đúng ${rightCount}/4 ý → +${scoreMap[rightCount].toFixed(2).replace('.',',')} điểm</span>` : ''}
                 </div>
                 ${checked ? `<div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300"><b>Giải thích:</b> ${q.exp}</div>` : ''}
@@ -1049,19 +1227,18 @@ BƯỚC 4: Kết luận xác suất theo yêu cầu đề bài.`,
 
       const container = document.getElementById('drillContent');
       if (sec === 'b7') {
-        container.innerHTML = renderFig71Widget('drill') + renderDrillMcqBlock('drill', 'b7', 'Bộ 6 câu trắc nghiệm gắn trực tiếp Hình 7.1');
+        container.innerHTML = renderFig71Widget('drill') + renderDrillMcqBlock('drill', 'b7', 'Bộ 6 câu trắc nghiệm gắn trực tiếp Hình 7.1 (Đáp án rải đều A–D)');
       } else if (sec === 'b8') {
-        container.innerHTML = renderMendelSplitTool('drill') + renderDrillMcqBlock('drill', 'b8', 'Bộ 6 câu luyện tập Bài 8 (Tách cặp lai & Tính giao tử)');
-        updateMendelTool('drill');
+        container.innerHTML = renderRandomMendelCard() + renderDrillMcqBlock('drill', 'b8', 'Bộ 6 câu biến thể mới Bài 8 (Tách cặp lai & Giao tử)');
       } else if (sec === 'b9') {
         container.innerHTML = `
           <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm text-amber-900 dark:text-amber-200 mb-2">
-            <b>⚠️ Trọng tâm Bài 9:</b> Chiều cao cây = Thấp nhất + (Số allele trội × Mức tăng). Luôn nhớ <b>2 allele trội</b> có tới <b>3 kiểu gene</b> (<code>AaBb, AAbb, aaBB</code>)!
+            <b>⚠️ Trọng tâm Bài 9:</b> 6 câu biến thể mới hoàn toàn (khối lượng quả, chiều cao 60–100 cm, 50 cm, màu da 3 cặp gene...). Luôn nhớ <b>2 allele trội</b> có tới <b>3 kiểu gene</b> (<code>AaBb, AAbb, aaBB</code>)!
           </div>
-          ${renderDrillMcqBlock('drill', 'b9', 'Bộ 6 câu luyện tập Bài 9 (Tương tác cộng gộp 2 cặp gene)')}
+          ${renderDrillMcqBlock('drill', 'b9', 'Bộ 6 câu biến thể mới Bài 9 (Tương tác cộng gộp)')}
         `;
       } else if (sec === 'b10') {
-        container.innerHTML = renderXLinkedPractice('drill') + renderEssayFrameworkCards('ef1');
+        container.innerHTML = renderXLinkedNewDrill();
       } else if (sec === 'b11') {
         container.innerHTML = renderHvgTfPractice('drill');
       } else if (sec === 'essay') {
@@ -1307,12 +1484,183 @@ BƯỚC 4: Kết luận xác suất theo yêu cầu đề bài.`,
       {
         id: 'b7', chapter: 2, short: 'Bài 7',
         title: 'Cấu trúc siêu hiển vi của NST (Hình 7.1)',
-        tags: '1 NLC (Hình ảnh) • +6 câu luyện tập',
+        tags: '1 NLC (Hình ảnh)',
         keywords: 'cấu trúc siêu hiển vi nst hình 7.1 nucleosome histone 2nm 10nm 700nm nguyên nhiễm sắc dị nhiễm sắc condensin khung nst chromatid',
         render: () => `
           <div class="space-y-5">
             ${renderFig71Widget('study')}
-            ${renderDrillMcqBlock('study', 'b7', 'Luyện tập nhanh: 6 câu trắc nghiệm gắn Hình 7.1')}
+          </div>
+        `
+      },
+      {
+        id: 'b8', chapter: 2, short: 'Bài 8',
+        title: 'Học thuyết di truyền Mendel',
+        tags: '3 NLC',
+        keywords: 'mendel phân li phân li độc lập cơ sở tế bào học giao tử kiểu gene aabb tách cặp',
+        render: () => `
+          <div class="space-y-5 text-sm">
+            <div>
+              <h3 class="text-base font-bold text-emerald-700 dark:text-emerald-400 mb-2">1. Cơ sở tế bào học</h3>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><b>Quy luật phân li:</b> Sự phân li đồng đều của cặp allele nằm trên cặp NST tương đồng về các giao tử trong giảm phân và sự tổ hợp ngẫu nhiên trong thụ tinh.</li>
+                <li><b>Quy luật phân li độc lập:</b> Các cặp allele nằm trên <b>các cặp NST tương đồng khác nhau</b> phân li độc lập trong giảm phân và tổ hợp ngẫu nhiên trong thụ tinh.</li>
+              </ul>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-slate-900 dark:text-white mb-2">2. Tính số loại & tỉ lệ giao tử</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mb-2">Cơ thể có <i>n</i> cặp gene dị hợp phân li độc lập cho <b>2<sup>n</sup></b> loại giao tử bằng nhau.</p>
+                <ul class="space-y-1 text-xs">
+                  <li>• <b>AaBb</b> (n = 2) → 4 loại: <b>AB = Ab = aB = ab = 1/4</b>.</li>
+                  <li>• <b>AA</b> (n = 0) → 1 loại duy nhất: <b>A = 100%</b>.</li>
+                </ul>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-slate-900 dark:text-white mb-2">3. Tách cặp tính tỉ lệ kiểu gene</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mb-2"><b>VD mẫu:</b> Phép lai <b>AaBb × aaBb</b></p>
+                <ul class="space-y-1 text-xs">
+                  <li>• Tách cặp: (Aa × aa) → 1/2 Aa : 1/2 aa</li>
+                  <li>• Tách cặp: (Bb × Bb) → 1/4 BB : 2/4 Bb : 1/4 bb</li>
+                  <li>• Tỉ lệ <b>aabb</b> = 1/2 × 1/4 = <b class="text-emerald-600 dark:text-emerald-400">1/8</b></li>
+                  <li>• Tỉ lệ <b>AaBb</b> = 1/2 × 2/4 = <b class="text-emerald-600 dark:text-emerald-400">1/4</b></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'b9', chapter: 2, short: 'Bài 9',
+        title: 'Mở rộng học thuyết Mendel',
+        tags: '1 NLC • 1 TLN',
+        keywords: 'mở rộng mendel tương tác cộng gộp chiều cao trội không hoàn toàn hoa mõm chó đồng trội nhóm máu abo',
+        render: () => `
+          <div class="space-y-6 text-sm">
+            <!-- Interactive Additive Gene Simulator (Giữ nguyên) -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+              <h3 class="text-sm sm:text-base font-bold text-emerald-800 dark:text-emerald-300 mb-1">1. Mô phỏng Tương tác cộng gộp (1 câu NLC)</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mb-3">Bài mẫu: Chiều cao cây do 2 cặp gene (A, a; B, b) tương tác cộng gộp. Cây thấp nhất <b>aabb = 80 cm</b>, mỗi allele trội làm cây cao thêm <b>5 cm</b>.</p>
+
+              <div class="flex flex-wrap gap-2 mb-4">
+                ${[0,1,2,3,4].map(m => `<button onclick="setAdditiveAlleles(${m})" id="addBtn${m}" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all ${m===4 ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700'}">${m} allele trội</button>`).join('')}
+              </div>
+
+              <div id="additiveResult" class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Chiều cao cây</div>
+                  <div id="addHeight" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">100 cm <span class="text-xs font-semibold text-slate-500">(Cao nhất)</span></div>
+                  <div class="text-xs mt-1.5">Kiểu gene (<span id="addCount" class="font-bold">1</span> loại): <span id="addGenotypes" class="font-mono font-bold text-slate-800 dark:text-slate-200">AABB</span></div>
+                </div>
+                <div class="w-full sm:w-44">
+                  <div class="text-[11px] text-slate-500 mb-1">Minh hoạ chiều cao</div>
+                  <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="addBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 100%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-base font-bold text-emerald-700 dark:text-emerald-400 mb-2">2. Trội không hoàn toàn & Đồng trội (1 câu TLN)</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <div class="font-bold text-slate-900 dark:text-white mb-1">🌸 Trội không hoàn toàn (Trung gian)</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Allele trội không lấn át hoàn toàn allele lặn → dị hợp có kiểu hình trung gian.<br><b>VD:</b> Hoa mõm chó đỏ (A<sub>1</sub>A<sub>1</sub>) × trắng (A<sub>2</sub>A<sub>2</sub>) → F<sub>1</sub>: 100% hoa hồng (A<sub>1</sub>A<sub>2</sub>). F<sub>2</sub>: 1 đỏ (25%) : <b>2 hồng (50%)</b> : 1 trắng (25%).</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <div class="font-bold text-slate-900 dark:text-white mb-1">🩸 Đồng trội</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Cả 2 allele khác nhau của cùng 1 gene đều biểu hiện kiểu hình riêng trên cơ thể dị hợp.<br><b>VD:</b> Nhóm máu ABO ở người (I<sup>A</sup>, I<sup>B</sup>, I<sup>O</sup>). Kiểu gene <b>I<sup>A</sup>I<sup>B</sup></b> biểu hiện cả kháng nguyên A và B → <b>nhóm máu AB</b>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'b10', chapter: 2, short: 'Bài 10',
+        title: 'Di truyền giới tính & liên kết giới tính',
+        tags: '1 Đ/S • 1 TL',
+        keywords: 'giới tính xx xy zz zw xx xo sry xxx xxy xo yo mù màu máu khó đông liên kết giới tính',
+        render: () => `
+          <div class="space-y-5 text-sm">
+            <div>
+              <h3 class="text-base font-bold text-emerald-700 dark:text-emerald-400 mb-2">1. Di truyền giới tính & rối loạn phân li NST giới tính (1 câu Đ/S)</h3>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><b>Kiểu XX (cái) – XY (đực):</b> Người, thú khác, ruồi giấm (Ở người, gene <i>SRY</i> trên NST Y quy định giới tính nam).</li>
+                <li><b>Kiểu ZZ (đực) – ZW (cái):</b> Chim, gà, bướm, tằm, một số loài cá.</li>
+                <li><b>Kiểu XX (cái) – XO (đực):</b> Châu chấu, dế, một số côn trùng.</li>
+                <li><b>Cơ chế ở người:</b> Mẹ (XX) tạo 1 loại trứng X; Bố (XY) tạo 2 loại tinh trùng X, Y ngang nhau → <b>Bố quyết định giới tính con</b> (tỉ lệ 1:1).</li>
+                <li><b>Rối loạn phân li ở mẹ:</b> Cặp XX không phân li tạo giao tử (XX) và (O), kết hợp tinh trùng (X), (Y) tạo: <b>XXX</b> (siêu nữ), <b>XXY</b> (Klinefelter), <b>XO</b> (Turner), <b>YO</b> (chết từ hợp tử do không có X).</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-base font-bold text-emerald-700 dark:text-emerald-400 mb-2">2. Bệnh mù màu, máu khó đông trên NST X (1 câu Tự luận)</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mb-2">Do <b>allele lặn (a)</b> nằm trên vùng không tương đồng của NST X quy định (A: bình thường, a: bị bệnh).</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs">
+                  <b>Giới nữ (3 kiểu gene):</b><br>• X<sup>A</sup>X<sup>A</sup>: Bình thường (không mang gene bệnh)<br>• X<sup>A</sup>X<sup>a</sup>: Bình thường (mang gene bệnh)<br>• X<sup>a</sup>X<sup>a</sup>: Bị bệnh
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs">
+                  <b>Giới nam (2 kiểu gene):</b><br>• X<sup>A</sup>Y: Bình thường<br>• X<sup>a</sup>Y: Bị bệnh
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs space-y-1.5">
+                <div><b>• TH1:</b> Mẹ X<sup>A</sup>X<sup>A</sup> × Bố X<sup>a</sup>Y → 1/2 X<sup>A</sup>X<sup>a</sup> : 1/2 X<sup>A</sup>Y (100% con bình thường).</div>
+                <div><b>• TH2:</b> Mẹ X<sup>A</sup>X<sup>a</sup> × Bố X<sup>A</sup>Y → 1/4 X<sup>A</sup>X<sup>A</sup> : 1/4 X<sup>A</sup>X<sup>a</sup> : 1/4 X<sup>A</sup>Y : 1/4 X<sup>a</sup>Y (con trai bị bệnh = 25%).</div>
+                <div><b>• TH3:</b> Mẹ X<sup>A</sup>X<sup>a</sup> × Bố X<sup>a</sup>Y → 1/4 X<sup>A</sup>X<sup>a</sup> : 1/4 X<sup>a</sup>X<sup>a</sup> : 1/4 X<sup>A</sup>Y : 1/4 X<sup>a</sup>Y (con gái bệnh = 25%, con trai bệnh = 25%).</div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'b11', chapter: 2, short: 'Bài 11',
+        title: 'Liên kết gene & Hoán vị gene',
+        tags: '1 Đ/S',
+        keywords: 'liên kết gene hoán vị gene trao đổi chéo chromatid kì đầu giảm phân 1 tần số f ruồi giấm',
+        render: () => `
+          <div class="space-y-5 text-sm">
+            <div>
+              <h3 class="text-base font-bold text-emerald-700 dark:text-emerald-400 mb-2">1. Lí thuyết trọng tâm</h3>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><b>Liên kết gene:</b> Các gene nằm trên cùng một NST luôn di truyền cùng nhau.</li>
+                <li><b>Hoán vị gene:</b> Các allele tương ứng trao đổi vị trí trên cặp NST tương đồng, tạo tổ hợp gene mới.</li>
+                <li><b>Cơ sở tế bào học:</b> Trao đổi chéo giữa các <b>chromatid khác nguồn gốc (không chị em)</b> của cặp NST kép tương đồng ở <b>kì đầu giảm phân I</b>.</li>
+                <li><b>Tần số hoán vị:</b> Luôn <b>f &le; 50%</b>. <i>Lưu ý:</i> Ở ruồi giấm, hoán vị chỉ xảy ra ở <b>con cái</b> (không xảy ra ở con đực).</li>
+              </ul>
+            </div>
+
+            <!-- Interactive Crossover Calculator (Giữ nguyên) -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 class="text-sm sm:text-base font-bold text-emerald-800 dark:text-emerald-300">2. Máy tính Lai phân tích có Hoán vị gene</h3>
+                <span class="text-xs font-semibold">Phép lai: <span class="frac"><span>AB</span><span>ab</span></span> × <span class="frac"><span>ab</span><span>ab</span></span></span>
+              </div>
+
+              <div class="mb-4">
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>Tần số hoán vị gene (f):</span>
+                  <span id="hvFreqLabel" class="text-emerald-700 dark:text-emerald-300 font-bold">40% (f = 0,4)</span>
+                </div>
+                <input id="hvSlider" type="range" min="0" max="50" step="2" value="40" oninput="updateHvCalc()" class="w-full accent-emerald-600 cursor-pointer" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800">
+                  <div class="font-bold text-slate-700 dark:text-slate-200 mb-1">Giao tử liên kết = (1 − f) / 2</div>
+                  <div class="text-sm font-bold text-emerald-600 dark:text-emerald-400"><span class="gene-ul">AB</span> = <span class="gene-ul">ab</span> = <span id="hvLinkVal">0,30 (30%)</span></div>
+                  <div class="mt-1 text-slate-500">Đời con <span class="frac"><span>AB</span><span>ab</span></span> = <span class="frac"><span>ab</span><span>ab</span></span> = <span id="hvLinkOff">30%</span></div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800">
+                  <div class="font-bold text-slate-700 dark:text-slate-200 mb-1">Giao tử hoán vị = f / 2</div>
+                  <div class="text-sm font-bold text-amber-600 dark:text-amber-400"><span class="gene-ul">Ab</span> = <span class="gene-ul">aB</span> = <span id="hvCrossVal">0,20 (20%)</span></div>
+                  <div class="mt-1 text-slate-500">Đời con <span class="frac"><span>Ab</span><span>ab</span></span> = <span class="frac"><span>aB</span><span>ab</span></span> = <span id="hvCrossOff">20%</span></div>
+                </div>
+              </div>
+            </div>
           </div>
         `
       },
@@ -1663,7 +2011,6 @@ BƯỚC 4: Kết luận xác suất theo yêu cầu đề bài.`,
         </div>
         ${topic.render()}
       `;
-      if (id === 'b8') updateMendelTool('study');
       renderSidebar();
     }
 
@@ -1758,24 +2105,25 @@ BƯỚC 4: Kết luận xác suất theo yêu cầu đề bài.`,
     }
 
     // ==================== EXAM DATA (22 CÂU - 4 PHẦN - 10 ĐIỂM) ====================
+    // Phân bố đáp án đúng ĐỀU A, B, C, D: 1→C, 2→B, 3→D, 4→A, 5→C, 6→B, 7→D, 8→A, 9→C, 10→B, 11→D, 12→A
     const EXAM_P1_BASE = [
       {
         id: 'p1_1', num: 1, lesson: 'Bài 2',
         q: 'Đặc điểm nào sau đây thể hiện <b>tính đặc hiệu</b> của mã di truyền?',
         opts: [
-          { k: 'A', t: 'Mỗi bộ ba chỉ mã hoá cho một loại amino acid duy nhất.', ok: true },
-          { k: 'B', t: 'Nhiều bộ ba khác nhau cùng mã hoá cho một loại amino acid.', ok: false },
-          { k: 'C', t: 'Mã di truyền dùng chung cho hầu hết các loài sinh vật trên Trái Đất.', ok: false },
+          { k: 'A', t: 'Nhiều bộ ba khác nhau cùng mã hoá cho một loại amino acid.', ok: false },
+          { k: 'B', t: 'Mã di truyền dùng chung cho hầu hết các loài sinh vật trên Trái Đất.', ok: false },
+          { k: 'C', t: 'Mỗi bộ ba chỉ mã hoá cho một loại amino acid duy nhất.', ok: true },
           { k: 'D', t: 'Mã di truyền được đọc liên tục theo từng bộ ba, không gối lên nhau.', ok: false }
         ],
-        exp: 'Tính đặc hiệu (1 → 1): mỗi bộ ba chỉ mã hoá cho một loại amino acid. (B là tính thoái hoá, C là tính phổ biến, D là tính liên tục).'
+        exp: 'Tính đặc hiệu (1 → 1): mỗi bộ ba chỉ mã hoá cho một loại amino acid. (A là tính thoái hoá, B là tính phổ biến, D là tính liên tục).'
       },
       {
         id: 'p1_2', num: 2, lesson: 'Bài 2',
         q: 'Loại phân tử RNA nào có cấu trúc mạch đơn cuộn xoắn tạo <b>3 thuỳ chức năng</b>, trong đó có 1 thuỳ mang bộ ba đối mã (anticodon)?',
         opts: [
-          { k: 'A', t: 'tRNA (RNA vận chuyển).', ok: true },
-          { k: 'B', t: 'mRNA (RNA thông tin).', ok: false },
+          { k: 'A', t: 'mRNA (RNA thông tin).', ok: false },
+          { k: 'B', t: 'tRNA (RNA vận chuyển).', ok: true },
           { k: 'C', t: 'rRNA (RNA ribosome).', ok: false },
           { k: 'D', t: 'Tiền mRNA ở sinh vật nhân thực.', ok: false }
         ],
@@ -1785,10 +2133,10 @@ BƯỚC 4: Kết luận xác suất theo yêu cầu đề bài.`,
         id: 'p1_3', num: 3, lesson: 'Bài 3',
         q: 'Trong mô hình điều hoà biểu hiện gene ở vi khuẩn <i>E. coli</i>, thành phần nào sau đây <b>KHÔNG thuộc</b> cấu trúc của Operon <i>lac</i>?',
         opts: [
-          { k: 'A', t: 'Gene điều hoà <i>lacI</i>.', ok: true },
-          { k: 'B', t: 'Vùng khởi động (P – Promoter).', ok: false },
-          { k: 'C', t: 'Vùng vận hành (O – Operator).', ok: false },
-          { k: 'D', t: 'Nhóm gene cấu trúc <i>lacZ, lacY, lacA</i>.', ok: false }
+          { k: 'A', t: 'Vùng khởi động (P – Promoter).', ok: false },
+          { k: 'B', t: 'Vùng vận hành (O – Operator).', ok: false },
+          { k: 'C', t: 'Nhóm gene cấu trúc <i>lacZ, lacY, lacA</i>.', ok: false },
+          { k: 'D', t: 'Gene điều hoà <i>lacI</i>.', ok: true }
         ],
         exp: 'Operon lac chỉ gồm vùng điều hoà (P, O) và 3 gene cấu trúc (lacZ, lacY, lacA). Gene điều hoà lacI nằm ngoài Operon lac.'
       },
@@ -1807,9 +2155,9 @@ BƯỚC 4: Kết luận xác suất theo yêu cầu đề bài.`,
         id: 'p1_5', num: 5, lesson: 'Bài 5',
         q: 'Thành tựu nào sau đây là sản phẩm của <b>công nghệ gene</b> (tạo sinh vật biến đổi gene)?',
         opts: [
-          { k: 'A', t: 'Cừu chuyển gene tổng hợp protein antithrombin của người trong sữa.', ok: true },
-          { k: 'B', t: 'Cây Pomato được tạo ra từ lai tế bào sinh dưỡng cà chua và khoai tây.', ok: false },
-          { k: 'C', t: 'Giống lúa năng suất cao tạo ra bằng phương pháp lai hữu tính tạo ưu thế lai.', ok: false },
+          { k: 'A', t: 'Cây Pomato được tạo ra từ lai tế bào sinh dưỡng cà chua và khoai tây.', ok: false },
+          { k: 'B', t: 'Giống lúa năng suất cao tạo ra bằng phương pháp lai hữu tính tạo ưu thế lai.', ok: false },
+          { k: 'C', t: 'Cừu chuyển gene tổng hợp protein antithrombin của người trong sữa.', ok: true },
           { k: 'D', t: 'Dưa hấu tam bội (3n) không hạt tạo ra bằng xử lí hoá chất colchicine.', ok: false }
         ],
         exp: 'Cừu chuyển gene mang gene người (2 loài khác nhau) là thành tựu công nghệ gene. Pomato là công nghệ tế bào; lúa ưu thế lai là lai hữu tính; dưa hấu 3n là gây đột biến đa bội.'
@@ -1851,8 +2199,8 @@ BƯỚC 4: Kết luận xác suất theo yêu cầu đề bài.`,
           </div>
         `,
         opts: [
-          { k: 'A', t: 'Nucleosome và 700 nm.', ok: true },
-          { k: 'B', t: 'Condensin và 300 nm.', ok: false },
+          { k: 'A', t: 'Condensin và 300 nm.', ok: false },
+          { k: 'B', t: 'Nucleosome và 700 nm.', ok: true },
           { k: 'C', t: 'Nucleosome và 30 nm.', ok: false },
           { k: 'D', t: 'Khung NST và 700 nm.', ok: false }
         ],
@@ -1862,10 +2210,10 @@ BƯỚC 4: Kết luận xác suất theo yêu cầu đề bài.`,
         id: 'p1_7', num: 7, lesson: 'Bài 8',
         q: 'Cơ sở tế bào học của quy luật <b>phân li độc lập</b> của Mendel là:',
         opts: [
-          { k: 'A', t: 'Các cặp allele nằm trên các cặp NST tương đồng khác nhau phân li độc lập trong giảm phân và tổ hợp ngẫu nhiên trong thụ tinh.', ok: true },
-          { k: 'B', t: 'Các gene nằm trên cùng một NST luôn di truyền cùng nhau trong giảm phân.', ok: false },
-          { k: 'C', t: 'Sự trao đổi chéo giữa các chromatid không chị em ở kì đầu giảm phân I.', ok: false },
-          { k: 'D', t: 'Sự phân chia không đồng đều của các bào quan ti thể, lục lạp trong nguyên phân.', ok: false }
+          { k: 'A', t: 'Các gene nằm trên cùng một NST luôn di truyền cùng nhau trong giảm phân.', ok: false },
+          { k: 'B', t: 'Sự trao đổi chéo giữa các chromatid không chị em ở kì đầu giảm phân I.', ok: false },
+          { k: 'C', t: 'Sự phân chia không đồng đều của các bào quan ti thể, lục lạp trong nguyên phân.', ok: false },
+          { k: 'D', t: 'Các cặp allele nằm trên các cặp NST tương đồng khác nhau phân li độc lập trong giảm phân và tổ hợp ngẫu nhiên trong thụ tinh.', ok: true }
         ],
         exp: 'Điều kiện để các cặp gene phân li độc lập là chúng nằm trên các cặp NST tương đồng khác nhau, phân li độc lập khi giảm phân và tổ hợp ngẫu nhiên khi thụ tinh.'
       },
@@ -1884,9 +2232,9 @@ BƯỚC 4: Kết luận xác suất theo yêu cầu đề bài.`,
         id: 'p1_9', num: 9, lesson: 'Bài 8',
         q: 'Cho phép lai <b>AaBb × aaBb</b> (các gene phân li độc lập). Theo lí thuyết, tỉ lệ kiểu gene <b>aabb</b> ở đời con là:',
         opts: [
-          { k: 'A', t: '1/8.', ok: true },
-          { k: 'B', t: '1/4.', ok: false },
-          { k: 'C', t: '1/16.', ok: false },
+          { k: 'A', t: '1/4.', ok: false },
+          { k: 'B', t: '1/16.', ok: false },
+          { k: 'C', t: '1/8.', ok: true },
           { k: 'D', t: '3/8.', ok: false }
         ],
         exp: 'Tách riêng từng cặp: (Aa × aa) → 1/2 aa; (Bb × Bb) → 1/4 bb. Vậy tỉ lệ aabb = 1/2 × 1/4 = 1/8.'
@@ -1895,8 +2243,8 @@ BƯỚC 4: Kết luận xác suất theo yêu cầu đề bài.`,
         id: 'p1_10', num: 10, lesson: 'Bài 9',
         q: 'Chiều cao một loài cây do 2 cặp gene (A, a; B, b) tương tác cộng gộp quy định. Cây thấp nhất (<b>aabb</b>) cao 80 cm; cứ mỗi allele trội làm cây cao thêm 5 cm. Chiều cao của cây cao nhất (<b>AABB</b>) là:',
         opts: [
-          { k: 'A', t: '100 cm.', ok: true },
-          { k: 'B', t: '95 cm.', ok: false },
+          { k: 'A', t: '95 cm.', ok: false },
+          { k: 'B', t: '100 cm.', ok: true },
           { k: 'C', t: '90 cm.', ok: false },
           { k: 'D', t: '105 cm.', ok: false }
         ],
@@ -1906,10 +2254,10 @@ BƯỚC 4: Kết luận xác suất theo yêu cầu đề bài.`,
         id: 'p1_11', num: 11, lesson: 'Bài 12',
         q: 'Dạng đột biến cấu trúc NST nào sau đây <b>không làm thay đổi chiều dài</b> của NST mà chỉ làm thay đổi trình tự sắp xếp các gene trên NST đó?',
         opts: [
-          { k: 'A', t: 'Đảo đoạn NST.', ok: true },
-          { k: 'B', t: 'Mất đoạn NST.', ok: false },
-          { k: 'C', t: 'Lặp đoạn NST.', ok: false },
-          { k: 'D', t: 'Chuyển đoạn không tương hỗ giữa 2 NST khác nhau.', ok: false }
+          { k: 'A', t: 'Mất đoạn NST.', ok: false },
+          { k: 'B', t: 'Lặp đoạn NST.', ok: false },
+          { k: 'C', t: 'Chuyển đoạn không tương hỗ giữa 2 NST khác nhau.', ok: false },
+          { k: 'D', t: 'Đảo đoạn NST.', ok: true }
         ],
         exp: 'Đảo đoạn NST chỉ quay 180° một đoạn NST rồi nối lại nên không mất hay thêm vật chất di truyền (không đổi chiều dài NST).'
       },
